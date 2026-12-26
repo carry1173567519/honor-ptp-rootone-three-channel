@@ -1,0 +1,43 @@
+— Root One —
+Root 管理器: SukiSU Nova
+$ su -c id
+/system/bin/sh: su: inaccessible or not found
+
+[exit 127]
+total 4388
+-rwxr-xr-x 1 shell shell 1118656 2026-12-21 18:28 cve99490-cred
+-rwxrwxrwx 1 shell shell     955 2026-12-21 18:28 exp99490.profile
+-rwxrwxrwx 1 shell shell    9970 2026-12-21 18:28 hb99490-syms.txt
+-rwxrwxrwx 1 shell shell  414088 2026-12-21 18:28 kernel-bakasu.ko
+-rwxrwxrwx 1 shell shell  477400 2026-12-21 18:28 kernel-fina.ko
+-rwxrwxrwx 1 shell shell  435208 2026-12-21 18:28 kernel-next.ko
+-rwxrwxrwx 1 shell shell  330664 2026-12-21 18:28 kernel-official.ko
+-rwxrwxrwx 1 shell shell  523744 2026-12-21 18:28 kernel-sukisu.ko
+-rwxr-xr-x 1 shell shell 1163240 2026-12-21 18:28 ko_patch
+
+[exit 0]
+slide = 0x2266000000
+PATCHED=245 MISSING=0 VERMAGIC=6.6.139-android15-8-g160d27909d27-abogki586174352-4k SMP preempt mod_unload modversions aarch64
+
+[exit 0]
+…0 target=0x0
+CREDPROBE probes=27 patches=0 rc=-1 errno=1 gate=class5 seen=0 target=0x0
+CREDPROBE probes=28 patches=0 rc=-1 errno=1 gate=class5 seen=0 target=0x0
+CREDPROBE probes=29 patches=0 rc=-1 errno=1 gate=class5 seen=0 target=0x0
+CREDPROBE probes=30 patches=0 rc=-1 errno=1 gate=class5 seen=0 target=0x0
+CREDPROBE probes=31 patches=0 rc=-1 errno=1 gate=class5 seen=0 target=0x0
+CREDPROBE probes=32 patches=0 rc=-1 errno=1 gate=class5 seen=0 target=0x0
+CREDPROBE probes=33 patches=0 rc=-1 errno=1 gate=class5 seen=0 target=0x0
+CREDPROBE probes=34 patches=0 rc=-1 errno=1 gate=class5 seen=0 target=0x0
+CREDPROBE probes=35 patches=0 rc=-1 errno=1 gate=class5 seen=0 target=0x0
+CREDPROBE probes=36 patches=0 rc=-1 errno=1 gate=class5 seen=0 target=0x0
+CREDPROBE probes=37 patches=0 rc=-1 errno=1 gate=class5 seen=0 target=0x0
+CREDPROBE probes=38 patches=0 rc=-1 errno=1 gate=class5 seen=0 target=0x0
+CREDPROBE probes=39 patches=0 rc=-1 errno=1 gate=class5 seen=0 target=0x0
+CREDPROBE probes=40 patches=0 rc=-1 errno=1 gate=class5 seen=0 target=0x0
+CREDLOAD not loaded after 0 patch races (last errno=1); abort
+CREDLOAD FINAL Uid:	2000	2000	2000	2000
+CREDLOAD FINAL CapEff:	ffffffffffffffff
+
+[exit 6]
+失败: credload 未成功

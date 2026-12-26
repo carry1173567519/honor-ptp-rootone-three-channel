@@ -1,0 +1,35 @@
+CVE-2026-143204 + CVE-2026-143466 HONOR PTP-AN10 (6.6.139) unprivileged hybrid chain
+Copyright (C) 2026 zxcvbnm23333
+License: GPL-2.0-only
+
+Derived from
+  AwesomeHyper/CVE-2026-143204 (GPL-2.0-only, Copyright (C) 2026 Yunnijian)
+  https://github.com/AwesomeHyper/CVE-2026-143204
+at the PR #5 snapshot fb6408a ("61821: add root fd holder and speed up app-domain chain").
+Modified files:
+  src/uar_61821.c       - Honor 6.6.139 app-domain adaptations: CPU-spread decoy/race
+                          workers (sched_setaffinity is silently ignored for uid>=10000),
+                          q_lane-CPU consume + pipe-resize reclaim, --hybrid stage.
+  src/race_61821.inc    - same adaptations for the race/decoy helpers.
+  src/umh_ksu_helper.c  - 6.6.139 adaptation: FinaSU late-load package/autostart handling,
+                          kernel panic_on_oops shutdown guard for the root fd holder.
+Unchanged copies from the same upstream:
+  src/profile.c, src/profile.h
+New files:
+  src/hybrid_143466.c, src/hybrid_143466.h
+                        - CVE-2026-143466 stale-pinet6/sock_ofree write primitive,
+                          perf cred leak, tracefs kprobe, cred/seccomp writes, helper fork.
+  profiles/honor-ptp-an10-6.6.139-*-cve143204-hybrid-profile.json
+                        - kernel profile for HONOR PTP-AN10 / 6.6.139.
+  tools/, docs/, evidence/
+
+Research reference:
+  Use-After-Rebirth (CVE-2026-143204, CVE-2026-143466)
+  by Hyunwoo Kim (@v4bel), https://github.com/V4bel/UAR
+  The upstream repository carries no license file; no upstream source code
+  is bundled in this repository. Constants, structure layouts and the
+  vulnerability mechanics follow the public report and kernel sources.
+
+Kernel fix reference:
+  Linux commit 8cc3aef0cb198049805ecc061a2cc7b79b0ae43e
+  "tcp: Do not allow buggy transitions between ehash and lhash2."

@@ -1,0 +1,7 @@
+— Root One —
+Root 管理器: SukiSU Nova
+$ su -c id
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+
+[exit 0]
+✓ Root 已生效

@@ -1,0 +1,60 @@
+— Root One —
+Root 管理器: KernelSU 官方
+$ su -c id
+/system/bin/sh: su: inaccessible or not found
+
+[exit 127]
+-rwxr-xr-x 1 shell shell 938016 2026-12-26 11:45 cve97935
+-rwxr-xr-x 1 shell shell  11748 2026-12-26 11:45 run97935.sh
+
+[exit 0]
+…NF avc tclass=4 node=0xffffff891b8be048: allowed -> 0x20
+[109ms] [+] ENF avc tclass=4 node=0xffffff891b8be048 patched bit=0x20 (try 1)
+[110ms] [+] ENF avc pair ready (round 1)
+[230ms] [+] ENF KSU loaded: uid=0 euid=0 live=1 ctx=u:r:ksu:s0
+[241ms] [*] cleanup: remove T2 rc=0 (ok)
+[241ms] [+] ksu-crown: Crowned at load (klogctl)
+[241ms] [+] cleanup: T2 removed
+[dynload] copy ksud rc=0 errno=17
+[dynload] ksud size=5586576
+[251ms] [*] ENF stage ksud rc=0
+[252ms] [*] ENF label ksud rc=0
+[275ms] [*] cleanup: remove read trigger rc=0
+[277ms] [*] cleanup: !disable_event rc=0
+[281ms] [*] cleanup: !enable_event synth rc=0
+[281ms] [*] cleanup: synth enable=0 write=2 errno=0
+[281ms] [*] cleanup: synth delete rc=0 (ok)
+[281ms] [*] cleanup: synthetic_events has kst=0
+[281ms] [+] cleanup: trigger file clean (hist left=0)
+[282ms] [*] cleanup: trace buffer reset
+[294ms] [*] ksu-install rc=0 (log /data/local/tmp/rootone/assets/cve97935-out/ksu-install.log)
+[295ms] [*] ksu-features rc=0 (log /data/local/tmp/rootone/assets/cve97935-out/ksu-features.log)
+[302ms] [*] ksu-launch rc=0 (log /data/local/tmp/rootone/assets/cve97935-out/ksu-launch.log)
+[302ms] [+] CVE97935_RESULT result=ROOT uid=0 euid=0 slide=0x25c5e00000
+PROOF uid=0 euid=0 pid=26549
+[303ms] [*] ENF cleanup phase2 rc=0 (parallel)
+[303ms] [+] FINAL STATE enforce=1 tracing_on=0 hist_left=0 synth_left=0
+[303ms] [+] exit clean (enforcing never flipped, no init_cred swap)
+--- ksu-features.log ---
+Feature 'su_compat' set to 1 (enabled)
+Feature 'kernel_umount' set to 1 (enabled)
+Feature 'selinux_hide' set to 0 (disabled)
+Feature 'adb_root' set to 0 (disabled)
+--- ksu-launch.log ---
+Starting: Intent { cmp=me.weishu.kernelsu/.ui.MainActivity }
+[97935] su=/system/bin/su enforce=1
+[管理器] launch me.weishu.kernelsu
+HB_MANAGER=ok
+DONE
+
+[exit 0]
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+Enforcing
+
+[exit 0]
+✓ 模块脚本已触发（post-fs-data → services → boot-completed）
+已清除看门狗计数 mitigation_count.txt
+
+[exit 0]
+✓ 自动修复完成：mitigation_count.txt 已清除（备份 /data/local/tmp/mitigation_count.txt.bak）
+✓ Root 已生效

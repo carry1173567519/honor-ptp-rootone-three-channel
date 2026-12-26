@@ -1,0 +1,77 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA-256-Digest: 3T8MbzpLkQx4wnodg/IsK28YOx6qil+K7PGNrPDKEOk=
+
+Name: assets/cve53361-ko_patch
+SHA-256-Digest: S8CNzNp8+YU+l5rPFkQ+eq3+qQrYrXNDJ87X688R3FY=
+
+Name: assets/cve97935
+SHA-256-Digest: JQwOuCBnEGNsMuhJn3vIHd48jTt/vZeNe1q4ncjNPTo=
+
+Name: assets/cve97935-kopatch
+SHA-256-Digest: y6o63fv4NigvS5WRgyUT/Lt3Ou8xtF2muoVct4BCRmg=
+
+Name: assets/cve97935-meta
+SHA-256-Digest: GxEb0lmFMH1bHmutpJ0Eo/A7P0hLeETKBlkMPuh8vmk=
+
+Name: assets/cve97935-syms.txt
+SHA-256-Digest: 4l1guhHxbPzXSAe04u0C3cL7ojrnCjAIbrMZt8pYSx8=
+
+Name: assets/cve99490-cred
+SHA-256-Digest: 9B95MkMMD86AWmt8FKHGIC5s/wio+5GaM0TBK0eEO20=
+
+Name: assets/exp99490.profile
+SHA-256-Digest: YUbgrsIuPLvyCwD2I+MllNiwYOiYI4L+dvsnKewUCyI=
+
+Name: assets/hb-patchko
+SHA-256-Digest: DJO90PpJSMx1Gz94gyHgg5qyPvYRsD/ILBGcMNWDw/o=
+
+Name: assets/hb99490-syms.txt
+SHA-256-Digest: xZwz1ia7TDmN3Cs49+iWJ9uedskplprdRuQF95pax5I=
+
+Name: assets/kernel-bakasu.ko
+SHA-256-Digest: XybP8yygb6kFIJLX+CSUqwrwMLhgLtWcvH1A5/w3YlA=
+
+Name: assets/kernel-fina.ko
+SHA-256-Digest: ZrFYTIDe1+crKU0yucczrD1EhFd6jrWqLZcU7JoqsSE=
+
+Name: assets/kernel-next.ko
+SHA-256-Digest: jWELMHDUqm+xFgCMLiyvTjlyqnN0TZEG3CV6UOm9pm0=
+
+Name: assets/kernel-official.ko
+SHA-256-Digest: N/MwR8RXTs83Z1eJehq8BDvBUlNEwlm1uGXTfH4qzLM=
+
+Name: assets/kernel-sukisu.ko
+SHA-256-Digest: 3yV8u1imBw2hlgBNt2xJ4sJUdDFTICmSdwxAwSCNXB0=
+
+Name: assets/ko_patch
+SHA-256-Digest: 5HoH5uYBH3mTlYqyLzTByAKkLy8S5+/wt9w9yC6rECw=
+
+Name: assets/run97935.sh
+SHA-256-Digest: bZm3pNI4N06l4d1YwWs9RPGdpWq79O16nudJ6eeOKW4=
+
+Name: assets/uar143204-profile.json
+SHA-256-Digest: oi+urJoHZldqffQIwRf1UdPpTfAxKUV7HBjSzL1v7/g=
+
+Name: classes.dex
+SHA-256-Digest: 9JokYHKZXAWEfoMPnAFCpH+UdW98Jbto74NoP4uqFkI=
+
+Name: lib/arm64-v8a/libuar_helper.so
+SHA-256-Digest: IPgSSQKpdQTmGYU07h22w1papryjE8KU+TLUAAiIFxU=
+
+Name: lib/arm64-v8a/libuar_hybrid.so
+SHA-256-Digest: g9UNvWCDrezuH/Rv6On71sQJ7SMUYTIEcWV9SKa3/60=
+
+Name: res/drawable/ic_launcher_bg.xml
+SHA-256-Digest: kXI+CXqKdQQPZ3z/L7Ubv2u3+xB7KMWFK66UuL7hkss=
+
+Name: res/drawable/ic_launcher_fg.xml
+SHA-256-Digest: GvFJspuubRABxUkX63AaaCdFIsg1vWg0p1MrrYaMBKM=
+
+Name: res/mipmap-anydpi-v26/ic_launcher.xml
+SHA-256-Digest: KxdJ0LDcNHvjXtUwhnskEWl8lNbiFPtd1yA/je0sHQg=
+
+Name: resources.arsc
+SHA-256-Digest: VVuzvnPF2HQVzPBnzgxWqRtpiOuQql8KLgtmoBJ8esw=
+

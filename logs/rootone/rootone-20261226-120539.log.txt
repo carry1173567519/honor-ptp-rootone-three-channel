@@ -1,0 +1,115 @@
+— Root One —
+Root 管理器: KernelSU 官方 (me.weishu.kernelsu)
+engine: /data/app/~~TNSOjZ0ptNj7qYHXw01Niw==/com.rootone.app-gVkMIT3CTv4slLEzVGcvKg==/lib/arm64/libuar_hybrid.so
+启动 143204 app 域链路（无需 Shizuku / ADB）…
+[uar] PROFILE /data/user/0/com.rootone.app/files/uar143204/profile.json release=6.6.139-android15-8-g160d27909d27-abogki586174352-4k label="HONOR PTP-AN00 6.6.139 g160d27909d27" chain=umh-61821
+[uar] NICE rc=0 errno=0
+[uar] FLUSH_GUARDS=4096
+[uar] PURGE_MODE deterministic-decoy
+[uar] KEEPER_READY idx=0 pid=13571 ok=1
+[uar] KEEPER_READY idx=1 pid=13572 ok=1
+[uar] KEEPER_READY idx=2 pid=13573 ok=1
+[uar] HYBRID pageU pinned P placeholder
+[uar] STORM_PREPARE requested=12000 made=12000 lead_us=25000 send_before_us=35 enabled=1
+[uar] TMARK storm_prepared ns=39394995348
+[uar] STAGEBC PID=13568 uid=10384 filter_len=624 old_len=1 delay0=28 helper=/data/local/tmp/umh_ksu_helper
+[uar] TMARK stagebc_ready ns=39395016754
+[uar] CPUS old=4 morph=3 v=5 q=2
+[uar] === STAGEA attempt stage=0 delay=28 cpus=4/3/5/2 ===
+[uar] LEAKAUX_WMEM idle=0
+[uar] DECOY_GEOM pairs=6144 cpus=8 mss=500 l_len=500 ports=4000-19999
+[uar] DECOY_PREPARE stage=A pairs=6144 cpu=2
+[uar] TMARK A_decoy_prepared ns=39449198317
+[uar] TMARK A_prime_slab ns=39449265452
+[uar] RACESTART attempts=32 delay_us=28 port_offset=0 cpus=4/3/5/2
+[uar] DECOY_HAZ_PARK pairs=0 fds=0 intact_closed=6144 held=1 kept=0
+[uar] STAGEA_SUCCESS stage=0 slide=0x1be8600000 page=0xfffffffe2c460f40 P=0xffffff8b1183d000
+[uar] HYBRID_LAUNCH slide=0x1be8600000 P=0xffffff8b1183d000 pageU=0x7807f98000
+[uar] [40.880] PERF_CRED_OK cred=0xffffff880ec03840 hits=3 task_cands=0
+[uar] [40.939] CRED_ALL_OK uid=0 euid=0 gid=0 egid=0 ci=15
+[uar] [40.942] WRITE TIF_SECCOMP target=0xffffff89480992c0 cur=00000800 want=00000000 delta=00000800
+[uar] [40.947] WRITE TIF_SECCOMP OK idx=15 val=00000000
+[uar] [40.947] SECCOMP mode=2
+[uar] [40.950] AFTER_SECCOMP Uid:	0	0	0	0
+[uar] [40.950] AFTER_SECCOMP Gid:	0	0	0	0
+[uar] [40.950] AFTER_SECCOMP CapInh:	0000000000000000
+[uar] [40.950] AFTER_SECCOMP CapPrm:	ffffffffffffffff
+[uar] [40.950] AFTER_SECCOMP CapEff:	ffffffffffffffff
+[uar] [40.950] AFTER_SECCOMP CapBnd:	ffffffffffffffff
+[uar] [40.950] AFTER_SECCOMP CapAmb:	0000000000000000
+[uar] [40.950] AFTER_SECCOMP Seccomp:	0
+[uar] [40.950] AFTER_SECCOMP Seccomp_filters:	1
+[uar] [40.954] HELPER_FORKED pid=14105 path=/data/app/~~TNSOjZ0ptNj7qYHXw01Niw==/com.rootone.app-gVkMIT3CTv4slLEzVGcvKg==/lib/arm64/libuar_helper.so marker=/data/user/0/com.rootone.app/files/uar143204/marker.txt
+[uar] [40.956] PARKED parent=13568 ci=17
+…ur=00000000 want=ffffffff delta=00000001
+[40.933] WRITE cap_effective1 OK idx=12 val=ffffffff
+[40.933] WRITE cap_bset0 target=0xffffff880ec03888 cur=00000000 want=ffffffff delta=00000001
+[40.936] WRITE cap_bset0 OK idx=13 val=ffffffff
+[40.936] WRITE cap_bset1 target=0xffffff880ec0388c cur=00000000 want=ffffffff delta=00000001
+[40.939] WRITE cap_bset1 OK idx=14 val=ffffffff
+[40.939] CRED_ALL_OK uid=0 euid=0 gid=0 egid=0 ci=15
+[40.942] TASK_KPROBE_OK task=0xffffff89480992c0 pid=13568 fused=1
+[40.942] TASK flags_lo32=00000800 seccomp_bit=1
+[40.942] WRITE TIF_SECCOMP target=0xffffff89480992c0 cur=00000800 want=00000000 delta=00000800
+[40.947] WRITE TIF_SECCOMP OK idx=15 val=00000000
+[40.947] SECCOMP mode=2
+[40.947] WRITE seccomp_mode target=0xffffff8948099ba8 cur=00000002 want=00000000 delta=00000002
+[40.949] WRITE seccomp_mode OK idx=16 val=00000000
+[40.950] AFTER_SECCOMP Uid:	0	0	0	0
+[40.950] AFTER_SECCOMP Gid:	0	0	0	0
+[40.950] AFTER_SECCOMP CapInh:	0000000000000000
+[40.950] AFTER_SECCOMP CapPrm:	ffffffffffffffff
+[40.950] AFTER_SECCOMP CapEff:	ffffffffffffffff
+[40.950] AFTER_SECCOMP CapBnd:	ffffffffffffffff
+[40.950] AFTER_SECCOMP CapAmb:	0000000000000000
+[40.950] AFTER_SECCOMP Seccomp:	0
+[40.950] AFTER_SECCOMP Seccomp_filters:	1
+[40.951] HYBRID_KEEPER_HOLD children=463 held=1 tag=pre_helper
+[40.951] ENDGAME_LAUNCH helper uid=0 euid=0 ci=17
+[40.954] HELPER_FORKED pid=14105 path=/data/app/~~TNSOjZ0ptNj7qYHXw01Niw==/com.rootone.app-gVkMIT3CTv4slLEzVGcvKg==/lib/arm64/libuar_helper.so marker=/data/user/0/com.rootone.app/files/uar143204/marker.txt
+[40.956] PARKED parent=13568 ci=17
+…ffff
+CapBnd:	ffffffffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+Seccomp_filters:	1
+Speculation_Store_Bypass:	thread vulnerable
+SpeculationIndirectBranch:	unknown
+Cpus_allowed:	ff
+Cpus_allowed_list:	0-7
+Mems_allowed:	1
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	3
+nonvoluntary_ctxt_switches:	2
+STATUS_END
+TMP_CLEAN removed=135 kept_dalvik=1 failed=1 errno=39
+MODULE_LIVE_BEFORE=0 
+MODULE_SOURCE_BEFORE=none proc_readable=1 probe=0
+PANIC_ON_OOPS_DISABLE errno=0
+KSUD_PATH=/data/app/~~t89jamZrHB5Sdfx677olbQ==/me.weishu.kernelsu-zc477Kpr2yzICEjUw2pkkg==/lib/arm64/libksud.so
+KSUD_VERSION_OUT=ksud 3.3.2-10-ga142d896 (uapi: 7)
+KSUD_VERSION_DONE=1 RC=0
+ROOT_KEEPER=held held=1605 pids=3 errors=0 scan_errors=0 child_pid=14424
+RELEASE=6.6.139-android15-8-g160d27909d27-abogki586174352-4k
+KMI=(auto) have=0
+HELPER_PHASE pre_install=2959ms
+KSUD_PRESENT /data/adb/ksud unchanged
+HELPER_PHASE pre_late_load=2970ms
+LATE_LOAD_BEGIN
+LATE_LOAD_LIVE t=220ms source=proc_modules proc_readable=1 probe=0 line=kernelsu 192512 0 - Live 0x0000000000000000 (O)
+LATE_LOAD_STILL_RUNNING
+MODULE_LIVE_AFTER_LATE_LOAD=1 kernelsu 192512 0 - Live 0x0000000000000000 (O)
+MODULE_SOURCE_AFTER_LATE_LOAD=proc_modules proc_readable=1 probe=0
+ENFORCE_ALREADY_ENFORCING errno=13
+MODULE_LIVE_FINAL=1 kernelsu 192512 0 - Live 0x0000000000000000 (O)
+MODULE_SOURCE_FINAL=proc_modules proc_readable=1 probe=0 live_sticky=1
+SYSTEM_SU_MISSING errno=2
+UNLOAD_GUARD=disabled
+PROC_PANIC_TEST errno=13
+ENFORCE_FINAL=1
+RESULT=KSU_LIVE line=kernelsu 192512 0 - Live 0x0000000000000000 (O)
+HELPER_PHASE done=3242ms
+KSU_HELPER_DONE
+✓ Root 已生效
+提示: 143204 依赖驻留 keeper 进程，请勿强杀本应用；重启即恢复。

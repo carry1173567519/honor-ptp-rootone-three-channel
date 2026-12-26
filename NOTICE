@@ -1,0 +1,18 @@
+NOTICE / 来源与许可
+====================
+
+本仓库为个人设备（HONOR PTP-AN00/AN10，Android 17，内核 6.6.139 g160d27909d27）的
+Root One 三通道提权与适配研究记录，仅供自有设备、安全研究与学习使用。
+
+衍生代码与许可：
+- CVE-2026-143204 研究上游：
+  https://github.com/zxcvbnm23333/CVE-2026-143204-honor-6.6.139-unprivileged (GPL-2.0-only)
+  其上游参考：https://github.com/AwesomeHyper/CVE-2026-143204 (GPL-2.0-only)
+  本仓库 src/cve143204/ 中的修改版本沿用 GPL-2.0-only，见 LICENSE。
+- CVE-2026-97935 研究上游：
+  https://github.com/fvhfn-ai/CVE-2026-97935 (GPL-2.0-only)
+  本仓库 src/cve97935/ 中的修改版本沿用上游许可。
+- Root One 1.7 原始 APK 由用户提供；仓库中的 APK 为在其基础上的本地修改版，
+  内嵌的 kernel-*.ko、cve99490-cred、ko_patch 等第三方资产版权归各自作者所有，
+  仅作为研究复现与自有设备测试用途随包保存，不构成再分发授权。
+- APK 签名密钥（keystore）与本机密码未包含在本仓库中。

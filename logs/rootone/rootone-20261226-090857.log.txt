@@ -1,0 +1,35 @@
+— Root One —
+Root 管理器: KernelSU 官方
+$ su -c id
+/system/bin/sh: su: inaccessible or not found
+
+[exit 127]
+…ll 1118656 2026-12-26 09:08 cve99490-cred
+-rw------- 1 shell shell     955 2026-12-26 09:08 exp99490.profile
+-rwxr-xr-x 1 shell shell  560744 2026-12-26 09:08 hb-patchko
+-rw------- 1 shell shell    9970 2026-12-26 09:08 hb99490-syms.txt
+-rw------- 1 shell shell  414088 2026-12-26 09:08 kernel-bakasu.ko
+-rw------- 1 shell shell  477400 2026-12-26 09:08 kernel-fina.ko
+-rw------- 1 shell shell  435208 2026-12-26 09:08 kernel-next.ko
+-rw------- 1 shell shell  387560 2026-12-26 09:08 kernel-official.ko
+-rw------- 1 shell shell  523744 2026-12-26 09:08 kernel-sukisu.ko
+-rwxr-xr-x 1 shell shell 1163240 2026-12-26 09:08 ko_patch
+-rwxr-xr-x 1 shell shell   11748 2026-12-26 09:08 run97935.sh
+
+[exit 0]
+slide = 0x1db7e00000
+PATCHED=242 MISSING=0 VERMAGIC=6.6.139-android15-8-g160d27909d27-abogki586174352-4k SMP preempt mod_unload modversions aarch64
+
+[exit 0]
+…it=8 send=Ok(15936) target=0xffffff8958cc4000 actual=Some(18446743564149833728) last_skb=Some((16384, 16384, 18446743564149833728))
+WTRACE XVER it=9 send=Ok(15936) target=0xffffff895bdfc000 actual=Some(18446743562424156160) last_skb=Some((16384, 16384, 18446743562424156160))
+WTRACE XVER it=10 send=Ok(15936) target=0xffffff88f5040000 actual=Some(18446743566807515136) last_skb=Some((16384, 16384, 18446743566807515136))
+WTRACE XVER it=11 send=Ok(15936) target=0xffffff89fa48c000 actual=Some(18446743566807580672) last_skb=Some((16384, 16384, 18446743566807580672))
+WTRACE XVER it=12 send=Ok(15936) target=0xffffff89fa49c000 actual=Some(18446743563758714880) last_skb=Some((16384, 16384, 18446743563758714880))
+WTRACE XVER it=13 send=Ok(15936) target=0xffffff89448fc000 actual=Some(18446743565017874432) last_skb=Some((16384, 16384, 18446743565017874432))
+WTRACE XVER it=14 send=Ok(15936) target=0xffffff898f9d0000 actual=Some(18446743524610179072) last_skb=Some((16384, 16384, 18446743524610179072))
+WTRACE XVER it=15 send=Ok(15936) target=0xffffff8027208000 actual=Some(18446743562427449344) last_skb=Some((16384, 16384, 18446743562427449344))
+X' address verification failed (16 attempts)
+
+[exit 5]
+失败: credload 未成功

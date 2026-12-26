@@ -1,0 +1,42 @@
+— Root One —
+Root 管理器: KernelSU 官方 (me.weishu.kernelsu)
+engine: /data/app/~~x2E8HiyYzJXxaC9cp6pGxw==/com.rootone.app-Lem0vlML-7JE5EDV6mTTbw==/lib/arm64/libuar_hybrid.so
+启动 143204 app 域链路（无需 Shizuku / ADB）…
+[uar] PROFILE /data/user/0/com.rootone.app/files/uar143204/profile.json release=6.6.139-android15-8-g160d27909d27-abogki586174352-4k label="HONOR PTP-AN00 6.6.139 g160d27909d27" chain=umh-61821
+[uar] NICE rc=0 errno=0
+[uar] FLUSH_GUARDS=4096
+[uar] PURGE_MODE deterministic-decoy
+[uar] KEEPER_READY idx=0 pid=12573 ok=1
+[uar] KEEPER_READY idx=1 pid=12575 ok=1
+[uar] KEEPER_READY idx=2 pid=12576 ok=1
+[uar] HYBRID pageU pinned P placeholder
+[uar] STORM_PREPARE requested=12000 made=12000 lead_us=25000 send_before_us=35 enabled=1
+[uar] TMARK storm_prepared ns=34444237328
+[uar] STAGEBC PID=12570 uid=10384 filter_len=624 old_len=1 delay0=28 helper=/data/local/tmp/umh_ksu_helper
+[uar] TMARK stagebc_ready ns=34444261859
+[uar] CPUS old=4 morph=3 v=5 q=2
+[uar] === STAGEA attempt stage=0 delay=28 cpus=4/3/5/2 ===
+[uar] LEAKAUX_WMEM idle=0
+[uar] DECOY_GEOM pairs=6144 cpus=8 mss=500 l_len=500 ports=4000-19999
+[uar] DECOY_PREPARE stage=A pairs=6144 cpu=2
+[uar] TMARK A_decoy_prepared ns=34542345089
+[uar] TMARK A_prime_slab ns=34542639307
+[uar] RACESTART attempts=32 delay_us=28 port_offset=0 cpus=4/3/5/2
+[uar] DECOY_HAZ_PARK pairs=0 fds=0 intact_closed=6144 held=1 kept=0
+[uar] DECOY_HAZ_PARK pairs=0 fds=0 intact_closed=6144 held=1 kept=0
+[uar] DECOY_HAZ_PARK pairs=0 fds=0 intact_closed=6144 held=1 kept=0
+[uar] STAGEA_SUCCESS stage=4 slide=0x2087600000 page=0xfffffffe25d00f40 P=0xffffff897403d000
+[uar] HYBRID_LAUNCH slide=0x2087600000 P=0xffffff897403d000 pageU=0x75a00a7000
+[44.264] HYB_START pid=12570 uid=10384 slide=0x2087600000 P=0xffffff897403d000 page=0x75a00a7000
+[44.264] START Uid:	10384	10384	10384	10384
+[44.268] START Gid:	10384	10384	10384	10384
+[44.269] START CapInh:	0000000000000000
+[44.269] START CapPrm:	0000000000000000
+[44.269] START CapEff:	0000000000000000
+[44.271] START CapBnd:	0000000000000000
+[44.272] START CapAmb:	0000000000000000
+[44.272] START Seccomp:	2
+[44.272] START Seccomp_filters:	1
+[44.338] SPRAY_SOCKETS n=14336
+[44.341] PHASE_A listeners=480
+失败: 143204 链路未成功 · uar 提前退出 rc=159

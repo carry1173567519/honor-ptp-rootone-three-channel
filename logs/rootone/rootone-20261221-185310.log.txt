@@ -1,0 +1,42 @@
+— Root One —
+Root 管理器: SukiSU Nova
+$ su -c id
+/system/bin/sh: su: inaccessible or not found
+
+[exit 127]
+total 4388
+-rwxr-xr-x 1 shell shell 1118656 2026-12-21 18:52 cve99490-cred
+-rwxrwxrwx 1 shell shell     955 2026-12-21 18:52 exp99490.profile
+-rwxrwxrwx 1 shell shell    9970 2026-12-21 18:52 hb99490-syms.txt
+-rwxrwxrwx 1 shell shell  414088 2026-12-21 18:52 kernel-bakasu.ko
+-rwxrwxrwx 1 shell shell  477400 2026-12-21 18:52 kernel-fina.ko
+-rwxrwxrwx 1 shell shell  435208 2026-12-21 18:52 kernel-next.ko
+-rwxrwxrwx 1 shell shell  330664 2026-12-21 18:52 kernel-official.ko
+-rwxrwxrwx 1 shell shell  523744 2026-12-21 18:52 kernel-sukisu.ko
+-rwxr-xr-x 1 shell shell 1163240 2026-12-21 18:52 ko_patch
+
+[exit 0]
+slide = 0x1003c00000
+PATCHED=245 MISSING=0 VERMAGIC=6.6.139-android15-8-g160d27909d27-abogki586174352-4k SMP preempt mod_unload modversions aarch64
+
+[exit 0]
+…ne freed=Some((0, 18446743567682775040))
+WTRACE round=6 sprayed=1024 hit=None freed=Some((0, 18446743567682775040))
+WTRACE round=7 sprayed=1024 hit=None freed=Some((0, 18446743567682775040))
+WTRACE round=8 sprayed=1024 hit=None freed=Some((0, 18446743567682775040))
+WTRACE round=9 sprayed=1024 hit=None freed=Some((0, 18446743567682775040))
+WTRACE round=10 sprayed=1024 hit=None freed=Some((0, 18446743567682775040))
+WTRACE round=11 sprayed=1024 hit=None freed=Some((0, 18446743567682775040))
+WTRACE round=12 sprayed=1024 hit=None freed=Some((0, 18446743567682775040))
+WTRACE round=13 sprayed=1024 hit=None freed=Some((0, 18446743567682775040))
+WTRACE round=14 sprayed=1024 hit=None freed=Some((0, 18446743567682775040))
+WTRACE round=15 sprayed=1024 hit=None freed=Some((0, 18446743567682775040))
+WTRACE round=16 sprayed=1024 hit=None freed=Some((0, 18446743567682775040))
+WTRACE round=17 sprayed=1024 hit=None freed=Some((0, 18446743567682775040))
+WTRACE round=18 sprayed=1024 hit=None freed=Some((0, 18446743567682775040))
+WTRACE reclaim=false sprayed_total=19456 rounds=19
+WTRACE=reclaim_miss_hold (no release; devices kept; operator reboot)
+WTRACE=reclaim_hold_exit (exit 3; no release)
+
+[exit 3]
+失败: credload 未成功

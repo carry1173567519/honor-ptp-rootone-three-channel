@@ -1,0 +1,80 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA-256-Digest-Manifest: n4pkOf5Ip7gRO3NumaMHzOXelMw4ZIonM/igZHa//5U=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA-256-Digest: 20Xcs1hzG51B4npNFZmfcADAPHxZp1QY8YDVIAlklSE=
+
+Name: assets/cve53361-ko_patch
+SHA-256-Digest: R4b3oka4rJZJFTyld0xJkHIR/w7yquH+mIx9JGal+Ek=
+
+Name: assets/cve97935
+SHA-256-Digest: etflzGdLwoFUpe0FmLgGiQg6vYBMxGJMkjR1kwBeOTY=
+
+Name: assets/cve97935-kopatch
+SHA-256-Digest: 3ZOGJTmlAucRSXcymSUg9kvJx+AsvLl4Q31R0p7qJKk=
+
+Name: assets/cve97935-meta
+SHA-256-Digest: hBFXHVKaA2k9/V6bikT9HLeZ12B/SoMH3wf1jbN2CgU=
+
+Name: assets/cve97935-syms.txt
+SHA-256-Digest: Gfr73HgEXTxJnqAqr6U8QeOWmBahWiBUSFO9Sm3S2s0=
+
+Name: assets/cve99490-cred
+SHA-256-Digest: kbXf8zh7Cl4wZox9nc7Ly3K+Y1xw6SqTJwWG6rStHfk=
+
+Name: assets/exp99490.profile
+SHA-256-Digest: Z9BoOiQvcs7dQstDBVUg5QW8Tzj4nROB46BhT0scGCM=
+
+Name: assets/hb-patchko
+SHA-256-Digest: 0hmvwXVj9EPs4A7rLeLQNd03CEO5RWZ+BlLMQCaikJM=
+
+Name: assets/hb99490-syms.txt
+SHA-256-Digest: 24eyCr7FyvvFGDb+uSi7sWb8RaMJSvZ6FhRPaZMr39A=
+
+Name: assets/kernel-bakasu.ko
+SHA-256-Digest: TVj+Fi86MWNhjOQxEIpJCcZ6BAhhmQM6srzOBQ4fUb4=
+
+Name: assets/kernel-fina.ko
+SHA-256-Digest: oRB2/fJlf2lmQe9WwurPk7aHg3FmpiKNALOQGScjOD8=
+
+Name: assets/kernel-next.ko
+SHA-256-Digest: ofTj9vfC/6irYpgbUzY73yrEWWq6Cd2fdew9ZelzHm4=
+
+Name: assets/kernel-official.ko
+SHA-256-Digest: Ygnd+CysOJVXVwq0VdYndlxsY2OTJNvxvqIOmCqzs5E=
+
+Name: assets/kernel-sukisu.ko
+SHA-256-Digest: 8spvIAyunrCbEmJXkCMyVQnbnZ3/h/yQUOIeIG/xFpA=
+
+Name: assets/ko_patch
+SHA-256-Digest: 0It6YZ+0QjzEcGadOGdgLoeyKR4TJNoby6Bq2dIFHWU=
+
+Name: assets/run97935.sh
+SHA-256-Digest: m2mQ8HxL91vasalZNB5Crv0P4PAqgXvGupya+qAgHHM=
+
+Name: assets/uar143204-profile.json
+SHA-256-Digest: DitjAmSVyutokUh5khlFw/05TXb/Xk33F3vgSapkPKY=
+
+Name: classes.dex
+SHA-256-Digest: 9M54lU357lHRv4ibv/k6pJ/i/iu2aLfRUgQQNgU8bbU=
+
+Name: lib/arm64-v8a/libuar_helper.so
+SHA-256-Digest: Lgxj/mIZJPTB27+8KgYLnsGQ2Tr4dwbpQcrHvJ4RVlw=
+
+Name: lib/arm64-v8a/libuar_hybrid.so
+SHA-256-Digest: c12EwsYutLVTzEAAERoAPaTnIJk+h2Pxhe/tlwCzrAQ=
+
+Name: res/drawable/ic_launcher_bg.xml
+SHA-256-Digest: tCk09+e51o9gHsZZhdmPET0BM5TeC8YzyvtapIQmwhM=
+
+Name: res/drawable/ic_launcher_fg.xml
+SHA-256-Digest: tpHG9/7U2d81gHzwLWkNlorSZ640LZvKSkqIV3YlOhA=
+
+Name: res/mipmap-anydpi-v26/ic_launcher.xml
+SHA-256-Digest: wwDnA09ap+pCbwcvestcmQ6XT4MwU99axm8rANVF4us=
+
+Name: resources.arsc
+SHA-256-Digest: VFamo6WUniIOdy0VlaOJbjduwlWzERcmLpd/9I/wJk8=
+

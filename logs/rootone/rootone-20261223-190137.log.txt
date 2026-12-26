@@ -1,0 +1,7 @@
+— Root One —
+Root 管理器: KernelSU 官方
+$ su -c id
+/system/bin/sh: su: inaccessible or not found
+
+[exit 127]
+失败: 97935 仅支持 SukiSU Nova

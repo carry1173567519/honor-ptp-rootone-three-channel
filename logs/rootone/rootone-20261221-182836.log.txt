@@ -1,0 +1,47 @@
+— Root One —
+Root 管理器: SukiSU Nova
+$ su -c id
+/system/bin/sh: su: inaccessible or not found
+
+[exit 127]
+total 4388
+-rwxr-xr-x 1 shell shell 1118656 2026-12-21 18:28 cve99490-cred
+-rwxrwxrwx 1 shell shell     955 2026-12-21 18:28 exp99490.profile
+-rwxrwxrwx 1 shell shell    9970 2026-12-21 18:28 hb99490-syms.txt
+-rwxrwxrwx 1 shell shell  414088 2026-12-21 18:28 kernel-bakasu.ko
+-rwxrwxrwx 1 shell shell  477400 2026-12-21 18:28 kernel-fina.ko
+-rwxrwxrwx 1 shell shell  435208 2026-12-21 18:28 kernel-next.ko
+-rwxrwxrwx 1 shell shell  330664 2026-12-21 18:28 kernel-official.ko
+-rwxrwxrwx 1 shell shell  523744 2026-12-21 18:28 kernel-sukisu.ko
+-rwxr-xr-x 1 shell shell 1163240 2026-12-21 18:28 ko_patch
+
+[exit 0]
+slide = 0x2266000000
+PATCHED=245 MISSING=0 VERMAGIC=6.6.139-android15-8-g160d27909d27-abogki586174352-4k SMP preempt mod_unload modversions aarch64
+
+[exit 0]
+…relying on the recorded 0
+WTRACE pad=/dev/input/event10 pen=(probe) n=/dev/input/event13 touch=/dev/input/event14 slide=0x2266000000 wacoms=4 T_wacom=0xffffff8ae0c76800 canary=0xffffff8945630000 x_dummy=0xffffff882ab44000
+WTRACE uhid_devs=4 U_H=0xffffff88283c4000 value_mode=false value=None
+WTRACE XVER it=0 send=Ok(15936) target=0xffffff882ab44000 actual=Some(18446743559029932032) last_skb=Some((16384, 16384, 18446743559029932032))
+WTRACE X'=0xffffff882ab44000 W_len=1664 T_wacom=0xffffff8ae0c76800 cred=false selinux=false
+WTRACE report_sent=true t=0
+WTRACE frozen=true t=2276us
+WTRACE spray_tids=[26986, 26991, 26992, 26993, 26994, 26995, 26996, 26997, 26998] me=26986
+WTRACE wacom_free ptr=0xffffff8ae0c76800 cpu=0 pid=26986
+WTRACE round=0 sprayed=1024 hit=Some((2048, 26986, 0, 18446743570674575360)) freed=Some((0, 18446743570674575360))
+WTRACE reclaim=true sprayed_total=1024 rounds=1
+WTRACE ABS burst=0
+WTRACE ABS burst=1
+WTRACE ABS burst=2
+WTRACE ABS burst=3
+WTRACE ABS burst=4
+WTRACE ABS burst=5
+WTRACE done
+PATCH class5 status=Some(0)
+CREDLOAD not loaded after 4 patch races (last errno=1); abort
+CREDLOAD FINAL Uid:	2000	2000	2000	2000
+CREDLOAD FINAL CapEff:	ffffffffffffffff
+
+[exit 6]
+失败: credload 未成功

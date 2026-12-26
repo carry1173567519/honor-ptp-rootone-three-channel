@@ -1,0 +1,25 @@
+#!/system/bin/sh
+# 6.6.139-g160 Nova bundle kopatch:
+#   legacy path: hb-patchko (setenforce tbnz->tbz) then cve53361-ko_patch
+#   enforcing path (KO_PATCH_SKIP_HB=1, set by the engine with
+#   CVE97935_ENFORCING=1): skip hb-patchko.  Under enforcing=1 the stock
+#   getenforce branch already skips setenforce (Nova source), so the branch
+#   flip is unnecessary and would only enter the NOP'd setenforce block and
+#   log "Permissive SELinux, enforcing".  cve53361-ko_patch still resolves
+#   kernel symbols, rewrites vermagic and applies NOENFORCE; KO_PATCH_TRACK=0
+#   keeps track_throne on ksu_cred/ksu domain.
+D=${0%/*}
+[ "$D" = "$0" ] && D=.
+IN="$1"; OUT="$2"; SYMS="$3"; SLIDE="$4"; REL="$5"
+if [ "${KO_PATCH_SKIP_HB:-0}" = "1" ]; then
+    "$D/cve53361-ko_patch" "$IN" "$OUT" "$SYMS" "$SLIDE" "$REL"
+    exit $?
+fi
+STEP1="${OUT}.step1.ko"
+"$D/hb-patchko" "$IN" "$STEP1"
+RC=$?
+if [ $RC -ne 0 ]; then echo "ERR=hb-patchko rc=$RC"; exit 3; fi
+"$D/cve53361-ko_patch" "$STEP1" "$OUT" "$SYMS" "$SLIDE" "$REL"
+RC=$?
+rm -f "$STEP1"
+exit $RC

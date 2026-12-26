@@ -1,0 +1,5 @@
+— Root One —
+Root 管理器: KernelSU 官方 (me.weishu.kernelsu)
+engine: /data/app/~~ROa-LD7bR9OdamAfAuNMag==/com.rootone.app-8y6gGR0bnTEkEVIlrXhiHw==/lib/arm64/libuar_hybrid.so
+启动 143204 app 域链路（无需 Shizuku / ADB）…
+失败: 143204 链路未成功

@@ -1,0 +1,3 @@
+Root 管理器切换为: SukiSU Nova
+Root 管理器切换为: KernelSU 官方
+Root 管理器切换为: SukiSU Nova

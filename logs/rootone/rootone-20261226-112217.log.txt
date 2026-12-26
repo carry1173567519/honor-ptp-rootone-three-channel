@@ -1,0 +1,4 @@
+— Root One —
+Root 管理器: KernelSU 官方 (me.weishu.kernelsu)
+启动 143204 app 域链路（无需 Shizuku / ADB）…
+异常: java.io.IOException: Cannot run program "/data/user/0/com.rootone.app/files/uar143204/uar-hybrid" (in directory "/data/user/0/com.rootone.app/files/uar143204"): error=13, Permission denied

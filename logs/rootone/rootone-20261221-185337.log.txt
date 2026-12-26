@@ -1,0 +1,53 @@
+— Root One —
+Root 管理器: SukiSU Nova
+$ su -c id
+/system/bin/sh: su: inaccessible or not found
+
+[exit 127]
+total 4388
+-rwxr-xr-x 1 shell shell 1118656 2026-12-21 18:53 cve99490-cred
+-rwxrwxrwx 1 shell shell     955 2026-12-21 18:53 exp99490.profile
+-rwxrwxrwx 1 shell shell    9970 2026-12-21 18:53 hb99490-syms.txt
+-rwxrwxrwx 1 shell shell  414088 2026-12-21 18:53 kernel-bakasu.ko
+-rwxrwxrwx 1 shell shell  477400 2026-12-21 18:53 kernel-fina.ko
+-rwxrwxrwx 1 shell shell  435208 2026-12-21 18:53 kernel-next.ko
+-rwxrwxrwx 1 shell shell  330664 2026-12-21 18:53 kernel-official.ko
+-rwxrwxrwx 1 shell shell  523744 2026-12-21 18:53 kernel-sukisu.ko
+-rwxr-xr-x 1 shell shell 1163240 2026-12-21 18:53 ko_patch
+
+[exit 0]
+slide = 0x1003c00000
+PATCHED=245 MISSING=0 VERMAGIC=6.6.139-android15-8-g160d27909d27-abogki586174352-4k SMP preempt mod_unload modversions aarch64
+
+[exit 0]
+…e recorded 0
+WTRACE pad=/dev/input/event10 pen=(probe) n=/dev/input/event13 touch=/dev/input/event14 slide=0x1003c00000 wacoms=4 T_wacom=0xffffff89090c3800 canary=0xffffff8824778200 x_dummy=0xffffff8ae23a8000
+WTRACE uhid_devs=4 U_H=0xffffff899cdd4000 value_mode=false value=None
+WTRACE XVER it=0 send=Ok(15936) target=0xffffff8ae23a8000 actual=Some(18446743570698895360) last_skb=Some((16384, 16384, 18446743570698895360))
+WTRACE X'=0xffffff8ae23a8000 W_len=1664 T_wacom=0xffffff89090c3800 cred=false selinux=false
+WTRACE report_sent=true t=0
+WTRACE frozen=true t=3388us
+WTRACE spray_tids=[19113, 19118, 19119, 19120, 19121, 19122, 19123, 19124, 19125] me=19113
+WTRACE wacom_free ptr=0xffffff89090c3800 cpu=0 pid=19113
+WTRACE round=0 sprayed=1024 hit=Some((2048, 19113, 0, 18446743562760239104)) freed=Some((0, 18446743562760239104))
+WTRACE reclaim=true sprayed_total=1024 rounds=1
+WTRACE ABS burst=0
+WTRACE ABS burst=1
+WTRACE ABS burst=2
+WTRACE ABS burst=3
+WTRACE ABS burst=4
+WTRACE ABS burst=5
+WTRACE done
+PATCH class4 status=Some(0)
+CREDPROBE probes=38 patches=7 rc=0 LOADED
+CREDLOAD ksu_live=true patches=7
+CREDLOAD FINAL Uid:	2000	2000	2000	2000
+CREDLOAD FINAL CapEff:	ffffffffffffffff
+
+[exit 0]
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+Enforcing
+
+[exit 0]
+✓ 模块脚本已触发（post-fs-data → services → boot-completed）
+✓ Root 已生效

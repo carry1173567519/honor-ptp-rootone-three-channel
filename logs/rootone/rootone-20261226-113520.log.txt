@@ -1,0 +1,3 @@
+— Root One —
+Root 管理器: KernelSU 官方 (me.weishu.kernelsu)
+异常: java.io.FileNotFoundException: /data/user/0/com.rootone.app/files/uar143204/profile.json: open failed: EACCES (Permission denied)

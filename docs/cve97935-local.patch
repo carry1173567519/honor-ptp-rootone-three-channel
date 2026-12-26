@@ -1,0 +1,104 @@
+diff -ruN up97935/src/cve97935.c upload_repo/src/cve97935/src/cve97935.c
+--- up97935/src/cve97935.c	2026-12-24 18:33:10.000000000 +0000
++++ upload_repo/src/cve97935/src/cve97935.c	2026-12-26 04:45:41.029420002 +0000
+@@ -1349,6 +1349,7 @@
+ 
+ static char g_bundle_flavor[128];
+ static char g_bundle_id[128];
++static char g_bundle_pkg[128];
+ 
+ /* Start the kopatch child in the background (pinned to a big core that is
+  * neither CPU_A nor CPU_B): its ~29 ms of work then overlaps S1..S7.
+@@ -1373,6 +1374,9 @@
+ 	(void)meta_value(meta_path, "FLAVOR", g_bundle_flavor,
+ 			 sizeof(g_bundle_flavor));
+ 	(void)meta_value(meta_path, "ID", g_bundle_id, sizeof(g_bundle_id));
++	if (meta_value(meta_path, "PACKAGE", g_bundle_pkg,
++		       sizeof(g_bundle_pkg)) != 0 || !g_bundle_pkg[0])
++		snprintf(g_bundle_pkg, sizeof(g_bundle_pkg), "com.sukisu.nova");
+ 	snprintf(ko_path, sizeof(ko_path), "%s/manager.ko", bundle);
+ 	snprintf(syms_path, sizeof(syms_path), "%s/syms.txt", bundle);
+ 	snprintf(kopatch_path, sizeof(kopatch_path), "%s/kopatch", bundle);
+@@ -1525,9 +1529,9 @@
+ 		return -1;
+ 	}
+ 	g_bundle_ready = true;
+-	logmsg("[+] BUNDLE ready id=%s flavor=%s ko=%s hook=%s ksud=%s param=%s\n",
++	logmsg("[+] BUNDLE ready id=%s flavor=%s pkg=%s ko=%s hook=%s ksud=%s param=%s\n",
+ 	       g_bundle_id[0] ? g_bundle_id : "?",
+-	       g_bundle_flavor[0] ? g_bundle_flavor : "?", g_ko_patched,
++	       g_bundle_flavor[0] ? g_bundle_flavor : "?", g_bundle_pkg, g_ko_patched,
+ 	       g_hook_path, g_ksud_src, g_param_path);
+ 	return 0;
+ }
+@@ -1701,8 +1705,9 @@
+ static void ksu_userspace_stage(void)
+ {
+ 	pid_t p_install, p_features, p_launch;
+-	char lcmd[1200], fcmd[1024];
+-	int nova_pid;
++	char lcmd[2048], fcmd[1024], kcmd[512];
++	int mgr_pid;
++	const char *pkg = g_bundle_pkg[0] ? g_bundle_pkg : "com.sukisu.nova";
+ 	char *const av_install[] = {
+ 		(char *)"ksud", (char *)"install", NULL
+ 	};
+@@ -1733,25 +1738,26 @@
+ 		"PATH=/system/bin:/system/xbin; "
+ 		"echo u:r:ksu:s0 > /proc/self/attr/current 2>/dev/null; "
+ 		"COMP=$(cmd package resolve-activity --brief -a android.intent.action.MAIN "
+-		"-c android.intent.category.LAUNCHER -p com.sukisu.nova 2>/dev/null | tail -1); "
++		"-c android.intent.category.LAUNCHER -p %s 2>/dev/null | tail -1); "
+ 		"case \"$COMP\" in "
+-		"  com.sukisu.nova/*) "
++		"  %s/*) "
+ 		"    OUT=$(cmd activity start-activity -n \"$COMP\" 2>&1); echo \"$OUT\"; "
+ 		"    case \"$OUT\" in *Error*|*\"does not exist\"*) "
+-		"      monkey -p com.sukisu.nova -c android.intent.category.LAUNCHER 1;; esac;; "
+-		"  *) monkey -p com.sukisu.nova -c android.intent.category.LAUNCHER 1;; "
+-		"esac");
++		"      monkey -p %s -c android.intent.category.LAUNCHER 1;; esac;; "
++		"  *) monkey -p %s -c android.intent.category.LAUNCHER 1;; "
++		"esac", pkg, pkg, pkg, pkg);
+ 	p_launch = run_shell_async("launch", lcmd);
+ 	/* If Nova was already running before the module load, restart it so it
+ 	 * picks up the crowned state.  The /proc scan runs in parallel with
+ 	 * the three children, so it is hidden on a fresh boot. */
+-	nova_pid = scan_proc_pid("com.sukisu.nova");
+-	if (nova_pid > 0) {
+-		logmsg("[*] ksu: pre-existing nova pid=%d, restarting\n",
+-		       nova_pid);
+-		(void)run_shell_logged("force-stop",
+-			"PATH=/system/bin:/system/xbin; "
+-			"cmd activity force-stop com.sukisu.nova");
++	mgr_pid = scan_proc_pid(pkg);
++	if (mgr_pid > 0) {
++		logmsg("[*] ksu: pre-existing manager pid=%d, restarting\n",
++		       mgr_pid);
++		snprintf(kcmd, sizeof kcmd,
++			 "PATH=/system/bin:/system/xbin; "
++			 "cmd activity force-stop %s", pkg);
++		(void)run_shell_logged("force-stop", kcmd);
+ 		(void)run_shell_logged("relaunch", lcmd);
+ 	}
+ 	(void)wait_shell_logged("install", p_install);
+diff -ruN up97935/src/dynload.c upload_repo/src/cve97935/src/dynload.c
+--- up97935/src/dynload.c	2026-12-24 18:33:10.000000000 +0000
++++ upload_repo/src/cve97935/src/dynload.c	2026-12-26 04:45:41.029420002 +0000
+@@ -157,15 +157,12 @@
+ 		       ksud_src ? ksud_src : "?");
+ 		return -1;
+ 	}
+-	if (file_size("/data/adb/ksud") != file_size(ksud_src)) {
++	{
+ 		int ce = copy_file(ksud_src, "/data/adb/ksud", 0755);
+ 		printf("[dynload] copy ksud rc=%d errno=%d\n", ce, errno);
+ 		if (ce != 0)
+ 			return -1;
+-	} else {
+ 		(void)chmod("/data/adb/ksud", 0755);
+-		printf("[dynload] ksud already staged (%ld B)\n",
+-		       file_size(ksud_src));
+ 	}
+ 	(void)unlink("/data/adb/ksu/bin/ksud");
+ 	(void)unlink("/data/adb/ksu/bin/su");
