@@ -1,0 +1,134 @@
+{
+  "plan_version": "2.1",
+  "selected_at_utc": "2026-12-26T05:00:00Z",
+  "kernel_boot_id": "5ea68942-4e2c-4172-ba2a-d16ce9905cef",
+  "profile_sha256": "a8a9da50843a56d942c3ecbf87bd5829208f530963b917256cc25c0f33af754a",
+  "user_approved_whitelist_ref": "本仓库 README / 会话记录（仅用户自有设备）",
+  "approved_for_first_test": false,
+  "chosen_routes": {
+    "p": "P-VENDOR-CHAIN",
+    "l_slide": "L-TRACEFS-CALLSITE",
+    "l_obj": "internal",
+    "k": "K-TEMPLATE-PATCH",
+    "load_policy": "ksud_insmod_official_lkm"
+  },
+  "context": "shell",
+  "S_observed": null,
+  "L_runtime": null,
+  "ko_files": [
+    {
+      "path": "artifacts/binaries/ks-99491-6.6.ko",
+      "sha256": "230ea5cd54e6cb151085831d1b49046d3a94f3806de4b17f71e24764193f0d51",
+      "role": "main",
+      "reloc_format": "R-UND",
+      "expected_module_name": "kernelsu",
+      "sizeof_module_verified": false
+    }
+  ],
+  "vermagic_verified": false,
+  "crc_policy_checked": false,
+  "dry_run_result": {
+    "note": "see docs/BUILD-AND-TEST.md; 99491 not device-tested; 97935 ko patch PATCHED=242 MISSING=0 offline; 143204 --check/--selftest OK app-domain"
+  },
+  "expected_enforce_after_P": 0,
+  "expected_enforce_final": "Enforcing",
+  "selinux_fix_required": false,
+  "expected_checkreqprot": 0,
+  "selinux_mask_rule": "按 Profile enforcing_offset 写单字节；禁止整字清 selinux_state",
+  "requires_results": [
+    {
+      "token": "shizuku_shell_uid2000",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    },
+    {
+      "token": "uhid_writable",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    },
+    {
+      "token": "hid_wacom",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    },
+    {
+      "token": "clean_boot_no_kernelsu",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    },
+    {
+      "token": "manager_official_installed",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    }
+  ],
+  "e5_restore_items": [
+    {
+      "item": "selinux_state.enforcing",
+      "kernel_symbol_or_target": "selinux_state (byte)",
+      "original_value_source": "boot default 1",
+      "temp_value": "0",
+      "cleanup_policy": "restore",
+      "restore_action": "root shell 内 echo 1 > /sys/fs/selinux/enforce 并读回",
+      "fallback_restorer": null,
+      "external_verify_cmd": "getenforce; cat /sys/fs/selinux/enforce",
+      "critical": true
+    },
+    {
+      "item": "kptr_restrict",
+      "kernel_symbol_or_target": "/proc/sys/kernel/kptr_restrict",
+      "original_value_source": "boot baseline 2",
+      "temp_value": "0",
+      "cleanup_policy": "restore",
+      "restore_action": "root shell 内 echo 2 > /proc/sys/kernel/kptr_restrict 并读回",
+      "fallback_restorer": null,
+      "external_verify_cmd": "cat /proc/sys/kernel/kptr_restrict",
+      "critical": true
+    },
+    {
+      "item": "ksud/su symlinks",
+      "kernel_symbol_or_target": "/data/adb/ksud; /data/adb/ksu/bin/{su,ksud}",
+      "original_value_source": "may be absent on clean boot",
+      "temp_value": "installed/copied",
+      "cleanup_policy": "leave_safe_reboot",
+      "restore_action": "重启后 /data/adb 持久文件保留属正常（KernelSU userspace 安装）；如需清理由用户手动执行",
+      "fallback_restorer": null,
+      "external_verify_cmd": "ls -l /data/adb/ksud /data/adb/ksu/bin/su /data/adb/ksu/bin/ksud",
+      "critical": false
+    },
+    {
+      "item": "sensor privacy microphone",
+      "kernel_symbol_or_target": "cmd sensor_privacy disable 0 microphone",
+      "original_value_source": "unknown/user setting",
+      "temp_value": "disabled 0 microphone restored (turned off)",
+      "cleanup_policy": "leave_safe_reboot",
+      "restore_action": "脚本执行 cmd sensor_privacy disable 0 microphone；若用户原已开启需手动恢复",
+      "fallback_restorer": null,
+      "external_verify_cmd": "cmd sensor_privacy get microphone_muted",
+      "critical": false
+    },
+    {
+      "item": "official LKM loaded (per-boot)",
+      "kernel_symbol_or_target": "kernelsu",
+      "original_value_source": "not loaded",
+      "temp_value": "Live until reboot",
+      "cleanup_policy": "leave_safe_reboot",
+      "restore_action": "手动重启清除",
+      "fallback_restorer": null,
+      "external_verify_cmd": "grep '^kernelsu ' /proc/modules",
+      "critical": false
+    }
+  ],
+  "parked_registry_file": null,
+  "tracefs_cleanup_mode": "leave_safe_reboot",
+  "verify": {
+    "type": "managerLive",
+    "manager": "me.weishu.kernelsu",
+    "requireUid0": true,
+    "timeoutMs": 60000,
+    "retries": 3,
+    "retryIntervalMs": 400
+  },
+  "ksud_insmod_params": "allow_shell=1",
+  "allow_soft_reboot": false
+}

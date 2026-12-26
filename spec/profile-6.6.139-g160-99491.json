@@ -1,0 +1,210 @@
+{
+  "spec_version": "2.1",
+  "schema_version": 1,
+  "buildable": true,
+  "exploit_enabled": false,
+  "target": {
+    "release": "6.6.139-android15-8-g160d27909d27-abogki586174352-4k",
+    "kernel_sha256": "3f2de73fb1269464bfbdbfe8eff52a5f5525741abd1c925c281ccaa881533ba77",
+    "boot_sha256": "978916a368013424f935fd90e1aeee6fd21ea9ead7dd97a2cf1d4f306a3814d9",
+    "kmi_token": "android15-8",
+    "ksud_kmi": "android15-6.6",
+    "text_link_base": "0xffffffc080000000",
+    "page_size": 4096,
+    "btf": "present",
+    "kallsyms_layout": "post_6_4",
+    "config_facts": {
+      "CONFIG_UHID": "y",
+      "CONFIG_HID_WACOM": "y",
+      "CONFIG_HID_NINTENDO": "y",
+      "CONFIG_HIDRAW": "y",
+      "CONFIG_INPUT_UINPUT": "y",
+      "CONFIG_UNIX": "y",
+      "CONFIG_IPV6": "y",
+      "CONFIG_FUTEX": "y",
+      "CONFIG_FUTEX_PI": "y",
+      "CONFIG_TRACEFS": "y",
+      "CONFIG_HIST_TRIGGERS": "y",
+      "CONFIG_KPROBES": "y",
+      "CONFIG_PERF_EVENTS": "y",
+      "CONFIG_BPF_SYSCALL": "y",
+      "CONFIG_CFI_CLANG": "y",
+      "CONFIG_KASAN": "y",
+      "CONFIG_KASAN_HW_TAGS": "y",
+      "CONFIG_KFENCE": "y",
+      "CONFIG_PANIC_ON_OOPS": "y",
+      "CONFIG_PANIC_ON_OOPS_VALUE": 1,
+      "CONFIG_INIT_ON_ALLOC_DEFAULT_ON": "y",
+      "CONFIG_SLAB_FREELIST_RANDOM": "y",
+      "CONFIG_RANDOM_KMALLOC_CACHES": "not_set",
+      "CONFIG_MODULE_SIG": "y",
+      "CONFIG_MODULE_SIG_FORCE": "not_set",
+      "sig_enforce_symbol": "absent_pure_mode",
+      "CONFIG_STATIC_USERMODEHELPER": "y",
+      "CONFIG_STATIC_USERMODEHELPER_PATH": "\"\"",
+      "CONFIG_SECURITY_SELINUX": "y",
+      "CONFIG_DEBUG_INFO_BTF": "y"
+    }
+  },
+  "profile_id": "honor-ptp-an00-6.6.139-g160-99491-gtpro-backup",
+  "context": "shell",
+  "verification": {
+    "label": "offline-verified",
+    "external_evidence": "author-claimed",
+    "tuple": {
+      "kernel_sha256": "3f2de73fb1269464bfbdbfe8eff52a5f5525741abd1c925c281ccaa881533ba77",
+      "p_route_id": "P-VENDOR-CHAIN",
+      "l_module_or_bundle_sha256": "c9f6d5030316dee6d40f93c1f04fa6cc0fb3f3b60fc975f68bff3d09c0b206b9",
+      "manager_flavor_and_uapi": "official:7 (KernelSU 3.3.2)",
+      "ksud_sha256": "ce66ee5a33edc78f0d542415d57c2ba73f6602c59ab2a8a47e4eb3c1ede93722"
+    },
+    "evidence_refs": [
+      "src/cve99491_gtpro/README.md",
+      "src/cve99491_gtpro/root99491.sh"
+    ],
+    "verified_date": null,
+    "notes": "上游 xiaoyuyu6420/GTPro-TempRoot 对同 REL 内核构建有作者真机验证记录（author-claimed，未附原始 logs）；本仓库复用了同一 exploit 源码（musl 编译）但改用本机官方 KernelSU 3.3.2 提取的 android15-6.6 LKM 与 patched ksud（五元组与上游 3.3.1 不同），尚未真机测试，保守标 offline-verified。"
+  },
+  "routes": {
+    "p": "P-VENDOR-CHAIN",
+    "l_slide": "L-TRACEFS-CALLSITE",
+    "l_obj": "internal",
+    "k": "K-TEMPLATE-PATCH",
+    "load_policy": "ksud_insmod_official_lkm"
+  },
+  "fallback": null,
+  "requires": [
+    "shizuku_shell_uid2000",
+    "uhid_writable",
+    "hid_wacom",
+    "clean_boot_no_kernelsu",
+    "manager_official_installed"
+  ],
+  "selinux_policy": {
+    "expected_enforce_after_P": 0,
+    "expected_enforce_final": "Enforcing",
+    "selinux_fix_required": false,
+    "expected_checkreqprot": 0,
+    "enforcing_offset": 0,
+    "initialized_offset": null,
+    "enforcing_decoy_offset": null,
+    "sysfs_setenforce_blocked": false,
+    "notes": "exploit 临时清 selinux_state-7/enforcing 字节打开 permissive 窗口；root99491.sh 在 root shell 内写回 enforce=1 与 kptr_restrict=2"
+  },
+  "module_info": {
+    "module_internal_name": "kernelsu",
+    "flavor": "official",
+    "allow_shell_load_param": true,
+    "allow_shell_editable_after_load": false
+  },
+  "manager": {
+    "package": "me.weishu.kernelsu",
+    "flavor": "official",
+    "uapi": 7,
+    "manager_auth_mode": "auto",
+    "expected_seccomp": null,
+    "require_ksu_driver_fd": false,
+    "require_ksud_symlink": true
+  },
+  "offsets": {
+    "cred_uid_off": 8,
+    "cred_euid_off": 24,
+    "cred_securebits_off": 40,
+    "cred_cap_effective_off": 64,
+    "cred_cap_bset_off": 72,
+    "selinux_enforcing_off": 0
+  },
+  "offsets_provenance": {
+    "cred_uid_off": "UPSTREAM_TARGET_H",
+    "cred_euid_off": "UPSTREAM_TARGET_H",
+    "cred_securebits_off": "UPSTREAM_TARGET_H",
+    "cred_cap_effective_off": "UPSTREAM_TARGET_H",
+    "cred_cap_bset_off": "UPSTREAM_TARGET_H",
+    "selinux_enforcing_off": "UPSTREAM_TARGET_H"
+  },
+  "offsets_evidence": {
+    "source": "GTPro-TempRoot source hardcoded exact-kernel constants (same REL 6.6.139 g160); not re-derived locally"
+  },
+  "symbols": {},
+  "symbols_provenance": {},
+  "window_contract": {
+    "window_type": "temp_caps_window",
+    "multi_init_module": false,
+    "max_init_module_calls": 1,
+    "safe_miss_retryable": false,
+    "max_plants_per_boot": 1,
+    "sub_step_retry_budget": 1,
+    "park_required_after_hit": false,
+    "allow_exec_in_window": false,
+    "allow_setresid_in_window": false,
+    "expected_alignment": "0x200000",
+    "post_write_trigger_removal_safe": true,
+    "tracefs_cleanup_mode": "leave_safe_reboot",
+    "reboot_side_effect": "无驻留 holder；tracefs 临时项由重启清除"
+  },
+  "verify": {
+    "type": "managerLive",
+    "manager": "me.weishu.kernelsu",
+    "requireUid0": true,
+    "timeoutMs": 60000,
+    "retries": 3,
+    "retryIntervalMs": 400
+  },
+  "e5_restore_items": [
+    {
+      "item": "selinux_state.enforcing",
+      "kernel_symbol_or_target": "selinux_state (byte)",
+      "original_value_source": "boot default 1",
+      "temp_value": "0",
+      "cleanup_policy": "restore",
+      "restore_action": "root shell 内 echo 1 > /sys/fs/selinux/enforce 并读回",
+      "fallback_restorer": null,
+      "external_verify_cmd": "getenforce; cat /sys/fs/selinux/enforce",
+      "critical": true
+    },
+    {
+      "item": "kptr_restrict",
+      "kernel_symbol_or_target": "/proc/sys/kernel/kptr_restrict",
+      "original_value_source": "boot baseline 2",
+      "temp_value": "0",
+      "cleanup_policy": "restore",
+      "restore_action": "root shell 内 echo 2 > /proc/sys/kernel/kptr_restrict 并读回",
+      "fallback_restorer": null,
+      "external_verify_cmd": "cat /proc/sys/kernel/kptr_restrict",
+      "critical": true
+    },
+    {
+      "item": "ksud/su symlinks",
+      "kernel_symbol_or_target": "/data/adb/ksud; /data/adb/ksu/bin/{su,ksud}",
+      "original_value_source": "may be absent on clean boot",
+      "temp_value": "installed/copied",
+      "cleanup_policy": "leave_safe_reboot",
+      "restore_action": "重启后 /data/adb 持久文件保留属正常（KernelSU userspace 安装）；如需清理由用户手动执行",
+      "fallback_restorer": null,
+      "external_verify_cmd": "ls -l /data/adb/ksud /data/adb/ksu/bin/su /data/adb/ksu/bin/ksud",
+      "critical": false
+    },
+    {
+      "item": "sensor privacy microphone",
+      "kernel_symbol_or_target": "cmd sensor_privacy disable 0 microphone",
+      "original_value_source": "unknown/user setting",
+      "temp_value": "disabled 0 microphone restored (turned off)",
+      "cleanup_policy": "leave_safe_reboot",
+      "restore_action": "脚本执行 cmd sensor_privacy disable 0 microphone；若用户原已开启需手动恢复",
+      "fallback_restorer": null,
+      "external_verify_cmd": "cmd sensor_privacy get microphone_muted",
+      "critical": false
+    },
+    {
+      "item": "official LKM loaded (per-boot)",
+      "kernel_symbol_or_target": "kernelsu",
+      "original_value_source": "not loaded",
+      "temp_value": "Live until reboot",
+      "cleanup_policy": "leave_safe_reboot",
+      "restore_action": "手动重启清除",
+      "fallback_restorer": null,
+      "external_verify_cmd": "grep '^kernelsu ' /proc/modules",
+      "critical": false
+    }
+  ]
+}

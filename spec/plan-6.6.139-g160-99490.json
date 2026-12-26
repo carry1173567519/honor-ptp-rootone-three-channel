@@ -1,0 +1,93 @@
+{
+  "plan_version": "2.1",
+  "selected_at_utc": "2026-12-26T05:00:00Z",
+  "kernel_boot_id": "5ea68942-4e2c-4172-ba2a-d16ce9905cef",
+  "profile_sha256": "af4ddb098ca89091cd7ad65e2f36988b73e38280dc85087d690b87479eaf93e6",
+  "user_approved_whitelist_ref": "本仓库 README / 会话记录（仅用户自有设备）",
+  "approved_for_first_test": false,
+  "chosen_routes": {
+    "p": "P-UHID-MEMCPY",
+    "l_slide": "L-TRACEFS-CALLSITE",
+    "l_obj": "internal",
+    "k": "K-DYN-CARVE",
+    "load_policy": "credload_manager_ko"
+  },
+  "context": "shell",
+  "S_observed": null,
+  "L_runtime": null,
+  "ko_files": [],
+  "vermagic_verified": false,
+  "crc_policy_checked": false,
+  "dry_run_result": {
+    "note": "see docs/BUILD-AND-TEST.md; 99491 not device-tested; 97935 ko patch PATCHED=242 MISSING=0 offline; 143204 --check/--selftest OK app-domain"
+  },
+  "expected_enforce_after_P": 1,
+  "expected_enforce_final": "Enforcing",
+  "selinux_fix_required": false,
+  "expected_checkreqprot": 0,
+  "selinux_mask_rule": "按 Profile enforcing_offset 写单字节；禁止整字清 selinux_state",
+  "requires_results": [
+    {
+      "token": "shizuku_shell_uid2000",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    },
+    {
+      "token": "uhid_writable",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    },
+    {
+      "token": "clean_boot_no_kernelsu",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    }
+  ],
+  "e5_restore_items": [
+    {
+      "item": "selinux_state.enforcing",
+      "kernel_symbol_or_target": "selinux_state+0",
+      "original_value_source": "boot default 1",
+      "temp_value": "0 (exploit window)",
+      "cleanup_policy": "restore",
+      "restore_action": "写回 1 并 getenforce 读回",
+      "fallback_restorer": null,
+      "external_verify_cmd": "getenforce; cat /sys/fs/selinux/enforce",
+      "critical": true
+    },
+    {
+      "item": "cred_inplace",
+      "kernel_symbol_or_target": "current cred uid/gid/caps",
+      "original_value_source": "process start cred (uid 2000 shell)",
+      "temp_value": "uid=0/caps full",
+      "cleanup_policy": "leave_safe_reboot",
+      "restore_action": "进程退出释放（不持久化）",
+      "fallback_restorer": null,
+      "external_verify_cmd": "su -c 'id -u'",
+      "critical": false
+    },
+    {
+      "item": "parked_holders",
+      "kernel_symbol_or_target": "kfd-hold/manager keepers",
+      "original_value_source": "not present before run",
+      "temp_value": "alive until reboot",
+      "cleanup_policy": "leave_safe_reboot",
+      "restore_action": "严禁 kill；等待用户手动重启",
+      "fallback_restorer": null,
+      "external_verify_cmd": "ps -A | grep -E 'kfd-hold|rootone'",
+      "critical": true
+    }
+  ],
+  "parked_registry_file": "/data/local/tmp/rootone-holders.parked",
+  "tracefs_cleanup_mode": "leave_safe_reboot",
+  "verify": {
+    "type": "managerLive",
+    "manager": "me.weishu.kernelsu",
+    "requireUid0": true,
+    "timeoutMs": 60000,
+    "retries": 3,
+    "retryIntervalMs": 400
+  },
+  "ksud_insmod_params": null,
+  "allow_soft_reboot": false
+}

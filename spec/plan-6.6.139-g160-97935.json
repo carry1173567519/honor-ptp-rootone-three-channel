@@ -1,0 +1,98 @@
+{
+  "plan_version": "2.1",
+  "selected_at_utc": "2026-12-26T05:00:00Z",
+  "kernel_boot_id": "5ea68942-4e2c-4172-ba2a-d16ce9905cef",
+  "profile_sha256": "15623bce6d123e06c71845f8006020e75e4b0e1302c838be73f3a2424fe9fa7f",
+  "user_approved_whitelist_ref": "本仓库 README / 会话记录（仅用户自有设备）",
+  "approved_for_first_test": false,
+  "chosen_routes": {
+    "p": "P-TRACE-UAF",
+    "l_slide": "L-TRACEFS-CALLSITE",
+    "l_obj": "L-ALLOC-TRACE",
+    "k": "K-DYN-CARVE",
+    "load_policy": "ksu_late_load"
+  },
+  "context": "shell",
+  "S_observed": null,
+  "L_runtime": null,
+  "ko_files": [],
+  "vermagic_verified": false,
+  "crc_policy_checked": false,
+  "dry_run_result": {
+    "note": "see docs/BUILD-AND-TEST.md; 99491 not device-tested; 97935 ko patch PATCHED=242 MISSING=0 offline; 143204 --check/--selftest OK app-domain"
+  },
+  "expected_enforce_after_P": 1,
+  "expected_enforce_final": "Enforcing",
+  "selinux_fix_required": false,
+  "expected_checkreqprot": 0,
+  "selinux_mask_rule": "按 Profile enforcing_offset 写单字节；禁止整字清 selinux_state",
+  "requires_results": [
+    {
+      "token": "shizuku_shell_uid2000",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    },
+    {
+      "token": "tracefs_ctrl_rw",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    },
+    {
+      "token": "clean_boot_no_kernelsu",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    },
+    {
+      "token": "manager_apk_with_libksud_or_obfuscated_extract_binary",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    }
+  ],
+  "e5_restore_items": [
+    {
+      "item": "AVC nodes allowed bits",
+      "kernel_symbol_or_target": "selinux_avc nodes (capability/system tclass)",
+      "original_value_source": "enforcing baseline; no modification except two AVC nodes",
+      "temp_value": "allowed |= CAP_SYS_MODULE/module_load bits",
+      "cleanup_policy": "restore",
+      "restore_action": "KSU late-load apply_kernelsu_rules -> reset_avc_cache 清空全部 AVC 节点",
+      "fallback_restorer": "ksu_late_load_reset_avc_cache",
+      "external_verify_cmd": "getenforce == Enforcing；su -c id 正常；系统无 EACCES 风暴",
+      "critical": true
+    },
+    {
+      "item": "tracefs tracing_on/hist/synth",
+      "kernel_symbol_or_target": "/sys/kernel/tracing tracing_on; hist triggers; synthetic kst",
+      "original_value_source": "tracing_on=0, no custom hist/synth",
+      "temp_value": "tracing_on=1 + temp hist/synthetic",
+      "cleanup_policy": "restore",
+      "restore_action": "严格按顺序 !hist / !enable_event / delete synth；最终 FINAL STATE enforce=1 tracing_on=0 hist_left=0 synth_left=0",
+      "fallback_restorer": null,
+      "external_verify_cmd": "cat /sys/kernel/tracing/tracing_on; ls /sys/kernel/tracing/events/synthetic/",
+      "critical": true
+    },
+    {
+      "item": "kernel module loaded (per-boot)",
+      "kernel_symbol_or_target": "kernelsu LKM",
+      "original_value_source": "not loaded before run",
+      "temp_value": "Live until reboot",
+      "cleanup_policy": "leave_safe_reboot",
+      "restore_action": "重启清除",
+      "fallback_restorer": null,
+      "external_verify_cmd": "grep '^kernelsu ' /proc/modules",
+      "critical": false
+    }
+  ],
+  "parked_registry_file": null,
+  "tracefs_cleanup_mode": "clean_all",
+  "verify": {
+    "type": "managerLive",
+    "manager": "selected",
+    "requireUid0": true,
+    "timeoutMs": 60000,
+    "retries": 3,
+    "retryIntervalMs": 400
+  },
+  "ksud_insmod_params": null,
+  "allow_soft_reboot": false
+}

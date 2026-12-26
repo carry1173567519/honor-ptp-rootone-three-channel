@@ -1,0 +1,136 @@
+{
+  "plan_version": "2.1",
+  "selected_at_utc": "2026-12-26T05:00:00Z",
+  "kernel_boot_id": "5ea68942-4e2c-4172-ba2a-d16ce9905cef",
+  "profile_sha256": "33541be8bdaf12295ad8239f2079116d84af36dbff66054d1e5c1510fb6d5070",
+  "user_approved_whitelist_ref": "本仓库 README / 会话记录（仅用户自有设备）",
+  "approved_for_first_test": false,
+  "chosen_routes": {
+    "p": "P-UAR-TCP",
+    "l_slide": "L-VMSPLICE-USERPAGE",
+    "l_obj": "internal",
+    "k": "K-DYN-CARVE",
+    "load_policy": "hybrid_umh_helper_late_load"
+  },
+  "context": "app(untrusted_app, seccomp=1)",
+  "S_observed": null,
+  "L_runtime": null,
+  "ko_files": [],
+  "vermagic_verified": false,
+  "crc_policy_checked": false,
+  "dry_run_result": {
+    "note": "see docs/BUILD-AND-TEST.md; 99491 not device-tested; 97935 ko patch PATCHED=242 MISSING=0 offline; 143204 --check/--selftest OK app-domain"
+  },
+  "expected_enforce_after_P": 0,
+  "expected_enforce_final": "Enforcing",
+  "selinux_fix_required": false,
+  "expected_checkreqprot": 0,
+  "selinux_mask_rule": "按 Profile enforcing_offset 写单字节；禁止整字清 selinux_state",
+  "requires_results": [
+    {
+      "token": "app_domain_untrusted_app",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    },
+    {
+      "token": "uhid_not_required",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    },
+    {
+      "token": "tracefs_perf_after_P_flip",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    },
+    {
+      "token": "nativeLibraryDir_exec",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    },
+    {
+      "token": "clean_boot_no_kernelsu",
+      "ok": false,
+      "observed": "待 Phase 1/3 真机前核对"
+    }
+  ],
+  "e5_restore_items": [
+    {
+      "item": "selinux_state.enforcing",
+      "kernel_symbol_or_target": "selinux_state+0",
+      "original_value_source": "boot default 1",
+      "temp_value": "0 (Stage B)",
+      "cleanup_policy": "restore",
+      "restore_action": "kernelsu.ko late-load 内自动 setenforce(true)",
+      "fallback_restorer": "kernelsu_late_load",
+      "external_verify_cmd": "cat /sys/fs/selinux/enforce; getenforce",
+      "critical": true
+    },
+    {
+      "item": "kptr_restrict",
+      "kernel_symbol_or_target": "/proc/sys/kernel/kptr_restrict",
+      "original_value_source": "boot baseline 2",
+      "temp_value": "0",
+      "cleanup_policy": "restore",
+      "restore_action": "helper 结束前写回 2 并读回",
+      "fallback_restorer": null,
+      "external_verify_cmd": "cat /proc/sys/kernel/kptr_restrict",
+      "critical": true
+    },
+    {
+      "item": "tracefs tracing_on/hist/synth",
+      "kernel_symbol_or_target": "tracing_on; named hist foo; synthetic kst; read trigger",
+      "original_value_source": "tracing_on=0, no custom entries",
+      "temp_value": "tracing_on=1 + temp hist/synth",
+      "cleanup_policy": "restore",
+      "restore_action": "cleanup_phase1/2 删除 trigger/synth，ring reset；FINAL STATE enforce=1 tracing_on=0 hist_left=0 synth_left=0",
+      "fallback_restorer": null,
+      "external_verify_cmd": "cat /sys/kernel/tracing/tracing_on; ls /sys/kernel/tracing/events/synthetic/",
+      "critical": true
+    },
+    {
+      "item": "panic_on_oops",
+      "kernel_symbol_or_target": "/proc/sys/kernel/panic_on_oops",
+      "original_value_source": "boot default 1 (CONFIG_PANIC_ON_OOPS_VALUE=1)",
+      "temp_value": "0",
+      "cleanup_policy": "leave_safe_reboot",
+      "restore_action": "有意留 0：保证关机/被杀时 hb-root-hold 关闭危险 fd 的 Oops 不触发二次 panic 重启；用户手动重启后恢复 1",
+      "fallback_restorer": "manual_reboot",
+      "external_verify_cmd": "cat /proc/sys/kernel/panic_on_oops（重启后应为 1）",
+      "critical": false
+    },
+    {
+      "item": "parked holders",
+      "kernel_symbol_or_target": "libuar_hybrid parent, kfd-hold0..2, libuar_helper, hb-root-hold",
+      "original_value_source": "not present before run",
+      "temp_value": "alive until reboot",
+      "cleanup_policy": "leave_safe_reboot",
+      "restore_action": "严禁 kill / 强杀 Root One；保持驻留直至用户手动重启",
+      "fallback_restorer": null,
+      "external_verify_cmd": "ps -A | grep -E 'libuar_hybrid|kfd-hold|libuar_helper|hb-root-hold'",
+      "critical": true
+    },
+    {
+      "item": "cred inplace (current task)",
+      "kernel_symbol_or_target": "current cred uid/gid/caps + seccomp",
+      "original_value_source": "app uid/cred seccomp=2",
+      "temp_value": "uid 0 + full caps + seccomp cleared in exploit process",
+      "cleanup_policy": "leave_safe_reboot",
+      "restore_action": "exploit 进程退出/cred 释放；驻留进程属本次 boot 临时状态",
+      "fallback_restorer": null,
+      "external_verify_cmd": "su -c 'id -u; cat /proc/self/attr/current'",
+      "critical": false
+    }
+  ],
+  "parked_registry_file": "/data/local/tmp/rootone-holders.parked",
+  "tracefs_cleanup_mode": "clean_all",
+  "verify": {
+    "type": "managerLive",
+    "manager": "me.weishu.kernelsu",
+    "requireUid0": true,
+    "timeoutMs": 60000,
+    "retries": 3,
+    "retryIntervalMs": 400
+  },
+  "ksud_insmod_params": null,
+  "allow_soft_reboot": false
+}

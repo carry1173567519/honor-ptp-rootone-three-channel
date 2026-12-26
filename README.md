@@ -1,24 +1,26 @@
-# HONOR PTP-AN00/AN10 · 6.6.139 · Root One 三通道 Root 研究
+# HONOR PTP-AN00/AN10 · 6.6.139 · Root One 四通道 Root 研究（含 99491 备用）
 
 本仓库是 **HONOR PTP-AN00 / PTP-AN10（Magic7 系列，Android 17，内核
 `6.6.139-android15-8-g160d27909d27-abogki586174352-4k`，4K 页）** 上对
-Root One 1.7 进行三通道改造与适配的完整研究记录、源码、二进制、APK 与实测日志。
+Root One 1.7 进行四通道改造与适配的完整研究记录、源码、二进制、APK 与实测日志。
 
 > 仅用于自有设备、安全研究与学习。所有 root 仅本次开机有效（late-load LKM），
 > 重启即失效；请勿用于非授权设备。
 
-## 三条 Root 通道
+## 四条 Root 通道（99490 / 97935 / 143204 / 99491 备用）
 
 | 通道 | 漏洞链 | 入口 | 是否需要 Shizuku | 管理器支持 | 实测 |
 |---|---|---|---|---|---|
 | 99490 | CVE-2026-99490 credload（原 Root One 通道，保留） | shell uid 2000 | 需要 | 5 个管理器 flavor 资产 | Root One 原始日志已验证 |
 | 97935 | CVE-2026-97935 tracefs hist UAF + CVE-2026-99163 kread | shell uid 2000 | 需要 | 原生 Nova；本仓库适配为从所选管理器 APK 动态提取 ksud/manager.ko，支持 Nova / KernelSU 官方 / Next / FinaSU / BakaSU | Nova 路径原仓库验证；多管理器为离线验证（ko 干跑 PATCHED=242 MISSING=0） |
 | 143204 | CVE-2026-143204（vmsplice 页泄漏）+ CVE-2026-143466（stale pinet6 → sock_ofree 写原语）+ UMH/late-load helper | **app 域无特权（untrusted_app，seccomp=1）** | **不需要** | helper 读取 `KSU_PACKAGE`，支持 KernelSU 官方 / SukiSU Nova（混淆 lib 回退）/ FinaSU / KernelSU-Next / BakaSU | **2026-12-26 12:05，KernelSU 官方（me.weishu.kernelsu）首次全链成功**，日志见 `logs/rootone/rootone-20261226-120539.log.txt` |
+| 99491（备用） | CVE-2026-99491 Wacom HID `touch_input` sibling UAF（[GTPro-TempRoot](https://github.com/xiaoyuyu6420/GTPro-TempRoot) 同 REL 移植） | shell uid 2000（Shizuku） | 需要 | 官方 KernelSU 3.3.2 LKM（android15-6.6，从本机官方 APK 提取）+ patched ksud | 已离线构建并打包进 4ch APK，**尚未真机测试**；脚本硬门只接受本 REL；按 v3.0 标 `offline-verified` / `author-claimed` |
 
 ## 关键适配与修复
 
-### 1. Root One 三通道集成（`src/rootone_decompiled/`）
-- 通道选择新增 `143204 · app 无特权`，三通道均可选；管理器选择恢复全部已安装 flavor。
+### 1. Root One 四通道集成（`src/rootone_decompiled/`、`src/rootone_4ch/`）
+- 通道选择包含 `143204 · app 无特权` 与 `99491 · Wacom UAF（备用）`，四通道均可选；管理器选择恢复全部已安装 flavor。
+- **新签名提示**：原 `rootone.jks` 在 143204 首次成功运行的 `clean_local_tmp()` 中被清掉，4ch APK 使用新密钥签名；需先卸载旧 Root One 才能安装（应用内偏好会清空，`Download/RootOne` 日志保留）。
 - 143204 通道不再要求 Shizuku/Stellar，直接由 Root One 自身 app 进程执行。
 - 二进制以 `lib/arm64-v8a/libuar_hybrid.so`、`libuar_helper.so` 打包，系统解压到
   `nativeLibraryDir` 后执行（避开 Android 10+ 对 app_data_file 的 W^X exec 限制）。
@@ -86,14 +88,22 @@ KSU_HELPER_DONE
 ✓ Root 已生效
 ```
 
+## v3.0 规范合规材料（新增）
+
+- `docs/COMPLIANCE-v3.0.md` — 按《跨内核版本通用适配规范 AI v3.0》的逐项映射：目标 `<REL>/<KSHA>`、四条通道路线 P/L/K、四级验证标签、五元组、E5 清单与剩余差距
+- `docs/DOD-EVIDENCE-20261226.md` — 2026-12-26 143204 成功后的只读 DoD/E5 现场快照（boot_id、uptime 7003s、Enforcing、kernelsu Live、su uid0、ksud/su 软链、驻留 holder 进程等）
+- `spec/profile-6.6.139-g160-{99490,97935,143204,99491}.json` — 离线事实、路线、验证标签、五元组
+- `spec/plan-6.6.139-g160-{99490,97935,143204,99491}.json` — plan 实例：window_contract、RootVerifier、e5_restore_items、allow_soft_reboot=false（全部 `exploit_enabled=false`，需用户首测确认后由执行器开启）
+- 说明：按规范严格口径，`<REL>` 相同不等于 `<KSHA>` 相同，外部日志不直接升 `verified-local`；当前四条通道均保守标 `offline-verified`，待补 G0–G9 记录、T1–T9 与重启复测后再升级
+
 ## 目录结构
 
-- `src/rootone_decompiled/` — Root One 1.7 三通道版反编译 Java 源码（jadx，含最终 MainActivity）
+- `src/rootone_decompiled/` — Root One 1.7 三通道版反编译 Java 源码（jadx）；`src/rootone_4ch/` — 四通道可编译 Java 源码（含 99491 通道）；`src/cve99491_gtpro/` — 99491 GTPro 上游源码与许可
 - `src/cve143204/` — 143204/143466 上游 2.5.1 源码 + 本仓库多管理器/accept4 适配（GPL-2.0）
 - `src/cve97935/` — 97935/99163 上游源码 + 本仓库多管理器适配与 app-assets/run97935.sh
 - `docs/` — 各漏洞细节、Root One 集成、构建测试、故障排查、diff patch
-- `artifacts/apks/` — 原版/中间版/最终修复版 APK（最终版 `Root_One_1.7_3ch_fixed.apk`）
-- `artifacts/binaries/` — musl 版 `uar-hybrid`、`uar-helper`、多管理器版 `cve97935` 引擎
+- `artifacts/apks/` — 原版/中间版/最终修复版 APK（三通道最终版 `Root_One_1.7_3ch_fixed.apk`；四通道含 99491 备用版 `Root_One_1.7_4ch.apk`，sha256 `28fefb0a5263f494dbe0411d5f1e2add40c32df1a2a7fdd0a48616cdad5df6e5`）
+- `artifacts/binaries/` — musl 版 `uar-hybrid`、`uar-helper`、多管理器版 `cve97935` 引擎、99491 备用引擎 `cve99491-musl`、官方 3.3.2 提取的 `ks-99491-6.6.ko` 与 `ksud99491-patched`
 - `artifacts/assets/` — profile、`run97935.sh`、kopatch/syms/hb-patchko 等
 - `logs/rootone/` — Root One 全量运行日志（含各次失败与最终成功）
 - `tools/` — 构建脚本

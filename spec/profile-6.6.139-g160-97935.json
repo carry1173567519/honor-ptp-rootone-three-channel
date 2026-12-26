@@ -1,0 +1,197 @@
+{
+  "spec_version": "2.1",
+  "schema_version": 1,
+  "buildable": true,
+  "exploit_enabled": false,
+  "target": {
+    "release": "6.6.139-android15-8-g160d27909d27-abogki586174352-4k",
+    "kernel_sha256": "3f2de73fb1269464bfbdbfe8eff52a5f5525741abd1c925c281ccaa881533ba77",
+    "boot_sha256": "978916a368013424f935fd90e1aeee6fd21ea9ead7dd97a2cf1d4f306a3814d9",
+    "kmi_token": "android15-8",
+    "ksud_kmi": "android15-6.6",
+    "text_link_base": "0xffffffc080000000",
+    "page_size": 4096,
+    "btf": "present",
+    "kallsyms_layout": "post_6_4",
+    "config_facts": {
+      "CONFIG_UHID": "y",
+      "CONFIG_HID_WACOM": "y",
+      "CONFIG_HID_NINTENDO": "y",
+      "CONFIG_HIDRAW": "y",
+      "CONFIG_INPUT_UINPUT": "y",
+      "CONFIG_UNIX": "y",
+      "CONFIG_IPV6": "y",
+      "CONFIG_FUTEX": "y",
+      "CONFIG_FUTEX_PI": "y",
+      "CONFIG_TRACEFS": "y",
+      "CONFIG_HIST_TRIGGERS": "y",
+      "CONFIG_KPROBES": "y",
+      "CONFIG_PERF_EVENTS": "y",
+      "CONFIG_BPF_SYSCALL": "y",
+      "CONFIG_CFI_CLANG": "y",
+      "CONFIG_KASAN": "y",
+      "CONFIG_KASAN_HW_TAGS": "y",
+      "CONFIG_KFENCE": "y",
+      "CONFIG_PANIC_ON_OOPS": "y",
+      "CONFIG_PANIC_ON_OOPS_VALUE": 1,
+      "CONFIG_INIT_ON_ALLOC_DEFAULT_ON": "y",
+      "CONFIG_SLAB_FREELIST_RANDOM": "y",
+      "CONFIG_RANDOM_KMALLOC_CACHES": "not_set",
+      "CONFIG_MODULE_SIG": "y",
+      "CONFIG_MODULE_SIG_FORCE": "not_set",
+      "sig_enforce_symbol": "absent_pure_mode",
+      "CONFIG_STATIC_USERMODEHELPER": "y",
+      "CONFIG_STATIC_USERMODEHELPER_PATH": "\"\"",
+      "CONFIG_SECURITY_SELINUX": "y",
+      "CONFIG_DEBUG_INFO_BTF": "y"
+    }
+  },
+  "profile_id": "honor-ptp-an00-6.6.139-g160-97935-multimgr",
+  "context": "shell",
+  "verification": {
+    "label": "offline-verified",
+    "external_evidence": "external-log",
+    "tuple": {
+      "kernel_sha256": "3f2de73fb1269464bfbdbfe8eff52a5f5525741abd1c925c281ccaa881533ba77",
+      "p_route_id": "P-TRACE-UAF",
+      "l_module_or_bundle_sha256": "250c0eb8206710636c32e8499f7bc81dde3c8d3b7fbd978d7b5ab89dc8cd3d3a",
+      "manager_flavor_and_uapi": "official:7 / nova:7",
+      "ksud_sha256": "runtime-extracted-from-manager-apk"
+    },
+    "evidence_refs": [
+      "docs/CVE-2026-97935-MULTI-MANAGER.md",
+      "docs/cve97935-local.patch"
+    ],
+    "verified_date": null,
+    "notes": "fvhfn-ai 原 2.0.158 链在 6.6.139 g160 有 external-log；本仓库多管理器引擎改动（meta PACKAGE + 强制覆盖 ksud）为离线验证，未在设备上实测官方 KernelSU 路径。"
+  },
+  "routes": {
+    "p": "P-TRACE-UAF",
+    "l_slide": "L-TRACEFS-CALLSITE",
+    "l_obj": "L-ALLOC-TRACE",
+    "k": "K-DYN-CARVE",
+    "load_policy": "ksu_late_load"
+  },
+  "fallback": null,
+  "requires": [
+    "shizuku_shell_uid2000",
+    "tracefs_ctrl_rw",
+    "clean_boot_no_kernelsu",
+    "manager_apk_with_libksud_or_obfuscated_extract_binary"
+  ],
+  "selinux_policy": {
+    "expected_enforce_after_P": 1,
+    "expected_enforce_final": "Enforcing",
+    "selinux_fix_required": false,
+    "expected_checkreqprot": 0,
+    "enforcing_offset": 0,
+    "initialized_offset": null,
+    "enforcing_decoy_offset": null,
+    "sysfs_setenforce_blocked": false,
+    "notes": "全程 enforcing=1，不改 selinux_state；仅 AVC allowed 位临时放行，由 KSU late-load reset_avc_cache 清理"
+  },
+  "module_info": {
+    "module_internal_name": "kernelsu",
+    "flavor": "selected-manager",
+    "allow_shell_load_param": true,
+    "allow_shell_editable_after_load": false
+  },
+  "manager": {
+    "package": "com.sukisu.nova / me.weishu.kernelsu / com.rifsxd.ksunext / me.yuki.fina / bakasu",
+    "flavor": "multi",
+    "uapi": 7,
+    "manager_auth_mode": "auto",
+    "expected_seccomp": null,
+    "require_ksu_driver_fd": false,
+    "require_ksud_symlink": true
+  },
+  "offsets": {
+    "task_files": 2144,
+    "file_private_data": 216,
+    "socket_sk": 24,
+    "sock_receive_queue": 216,
+    "skb_data": 216
+  },
+  "offsets_provenance": {
+    "task_files": "MEASURED",
+    "file_private_data": "MEASURED",
+    "socket_sk": "MEASURED",
+    "sock_receive_queue": "MEASURED",
+    "skb_data": "MEASURED"
+  },
+  "offsets_evidence": {
+    "source": "BTF 6.6.139 g160 + fvhfn-ai target.h / upstream profile"
+  },
+  "symbols": {
+    "named_triggers": "0xffffffc082239140",
+    "init_pid_ns": "0xffffffc0821b0038",
+    "selinux_state": "0xffffffc0823db420",
+    "global_trace": "0xffffffc082236fb0",
+    "selinux_avc": "0xffffffc0823d9c00"
+  },
+  "symbols_provenance": {
+    "named_triggers": "MEASURED",
+    "init_pid_ns": "MEASURED",
+    "selinux_state": "MEASURED",
+    "global_trace": "MEASURED",
+    "selinux_avc": "MEASURED"
+  },
+  "window_contract": {
+    "window_type": "temp_caps_acv_window",
+    "multi_init_module": false,
+    "max_init_module_calls": 1,
+    "safe_miss_retryable": false,
+    "max_plants_per_boot": 1,
+    "sub_step_retry_budget": 1,
+    "park_required_after_hit": false,
+    "allow_exec_in_window": false,
+    "allow_setresid_in_window": false,
+    "expected_alignment": "0x200000",
+    "post_write_trigger_removal_safe": true,
+    "tracefs_cleanup_mode": "clean_all",
+    "reboot_side_effect": "historical 1/11 clean-boot panic risk in S1->sendmsg kmalloc-128 race"
+  },
+  "verify": {
+    "type": "managerLive",
+    "manager": "selected",
+    "requireUid0": true,
+    "timeoutMs": 60000,
+    "retries": 3,
+    "retryIntervalMs": 400
+  },
+  "e5_restore_items": [
+    {
+      "item": "AVC nodes allowed bits",
+      "kernel_symbol_or_target": "selinux_avc nodes (capability/system tclass)",
+      "original_value_source": "enforcing baseline; no modification except two AVC nodes",
+      "temp_value": "allowed |= CAP_SYS_MODULE/module_load bits",
+      "cleanup_policy": "restore",
+      "restore_action": "KSU late-load apply_kernelsu_rules -> reset_avc_cache 清空全部 AVC 节点",
+      "fallback_restorer": "ksu_late_load_reset_avc_cache",
+      "external_verify_cmd": "getenforce == Enforcing；su -c id 正常；系统无 EACCES 风暴",
+      "critical": true
+    },
+    {
+      "item": "tracefs tracing_on/hist/synth",
+      "kernel_symbol_or_target": "/sys/kernel/tracing tracing_on; hist triggers; synthetic kst",
+      "original_value_source": "tracing_on=0, no custom hist/synth",
+      "temp_value": "tracing_on=1 + temp hist/synthetic",
+      "cleanup_policy": "restore",
+      "restore_action": "严格按顺序 !hist / !enable_event / delete synth；最终 FINAL STATE enforce=1 tracing_on=0 hist_left=0 synth_left=0",
+      "fallback_restorer": null,
+      "external_verify_cmd": "cat /sys/kernel/tracing/tracing_on; ls /sys/kernel/tracing/events/synthetic/",
+      "critical": true
+    },
+    {
+      "item": "kernel module loaded (per-boot)",
+      "kernel_symbol_or_target": "kernelsu LKM",
+      "original_value_source": "not loaded before run",
+      "temp_value": "Live until reboot",
+      "cleanup_policy": "leave_safe_reboot",
+      "restore_action": "重启清除",
+      "fallback_restorer": null,
+      "external_verify_cmd": "grep '^kernelsu ' /proc/modules",
+      "critical": false
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "spec_version": "2.1",
+  "schema_version": 1,
+  "buildable": true,
+  "exploit_enabled": false,
+  "target": {
+    "release": "6.6.139-android15-8-g160d27909d27-abogki586174352-4k",
+    "kernel_sha256": "3f2de73fb1269464bfbdbfe8eff52a5f5525741abd1c925c281ccaa881533ba77",
+    "boot_sha256": "978916a368013424f935fd90e1aeee6fd21ea9ead7dd97a2cf1d4f306a3814d9",
+    "kmi_token": "android15-8",
+    "ksud_kmi": "android15-6.6",
+    "text_link_base": "0xffffffc080000000",
+    "page_size": 4096,
+    "btf": "present",
+    "kallsyms_layout": "post_6_4",
+    "config_facts": {
+      "CONFIG_UHID": "y",
+      "CONFIG_HID_WACOM": "y",
+      "CONFIG_HID_NINTENDO": "y",
+      "CONFIG_HIDRAW": "y",
+      "CONFIG_INPUT_UINPUT": "y",
+      "CONFIG_UNIX": "y",
+      "CONFIG_IPV6": "y",
+      "CONFIG_FUTEX": "y",
+      "CONFIG_FUTEX_PI": "y",
+      "CONFIG_TRACEFS": "y",
+      "CONFIG_HIST_TRIGGERS": "y",
+      "CONFIG_KPROBES": "y",
+      "CONFIG_PERF_EVENTS": "y",
+      "CONFIG_BPF_SYSCALL": "y",
+      "CONFIG_CFI_CLANG": "y",
+      "CONFIG_KASAN": "y",
+      "CONFIG_KASAN_HW_TAGS": "y",
+      "CONFIG_KFENCE": "y",
+      "CONFIG_PANIC_ON_OOPS": "y",
+      "CONFIG_PANIC_ON_OOPS_VALUE": 1,
+      "CONFIG_INIT_ON_ALLOC_DEFAULT_ON": "y",
+      "CONFIG_SLAB_FREELIST_RANDOM": "y",
+      "CONFIG_RANDOM_KMALLOC_CACHES": "not_set",
+      "CONFIG_MODULE_SIG": "y",
+      "CONFIG_MODULE_SIG_FORCE": "not_set",
+      "sig_enforce_symbol": "absent_pure_mode",
+      "CONFIG_STATIC_USERMODEHELPER": "y",
+      "CONFIG_STATIC_USERMODEHELPER_PATH": "\"\"",
+      "CONFIG_SECURITY_SELINUX": "y",
+      "CONFIG_DEBUG_INFO_BTF": "y"
+    }
+  },
+  "profile_id": "honor-ptp-an00-6.6.139-g160-99490",
+  "context": "shell",
+  "verification": {
+    "label": "offline-verified",
+    "external_evidence": null,
+    "tuple": {
+      "kernel_sha256": "3f2de73fb1269464bfbdbfe8eff52a5f5525741abd1c925c281ccaa881533ba77",
+      "p_route_id": "P-UHID-MEMCPY",
+      "l_module_or_bundle_sha256": "f41f7932430c0fce805a6b7c14a1c6202e6cff08a8fb919a3344c12b47843b6d",
+      "manager_flavor_and_uapi": "official:7 / sukisu:7 (historical logs)",
+      "ksud_sha256": "81b54d6b96df7417c2338c75e4baced10485df2bb90912a0fd598b71055cf45a"
+    },
+    "evidence_refs": [
+      "logs/rootone/rootone-20261223-182652.log.txt"
+    ],
+    "verified_date": null,
+    "notes": "Root One 1.7 原 99490 credload 通道历史真机日志显示成功（uid=0 u:r:ksu:s0），但未按 v3.0 G0-G9/T1-T9 完整归档，保守标 offline-verified。"
+  },
+  "routes": {
+    "p": "P-UHID-MEMCPY",
+    "l_slide": "L-TRACEFS-CALLSITE",
+    "l_obj": "internal",
+    "k": "K-DYN-CARVE",
+    "load_policy": "credload_manager_ko"
+  },
+  "fallback": null,
+  "requires": [
+    "shizuku_shell_uid2000",
+    "uhid_writable",
+    "clean_boot_no_kernelsu"
+  ],
+  "selinux_policy": {
+    "expected_enforce_after_P": 1,
+    "expected_enforce_final": "Enforcing",
+    "selinux_fix_required": false,
+    "expected_checkreqprot": 0,
+    "enforcing_offset": 0,
+    "initialized_offset": null,
+    "enforcing_decoy_offset": null,
+    "sysfs_setenforce_blocked": false,
+    "notes": "原 99490 credload 路线，按历史日志最终 Enforcing"
+  },
+  "module_info": {
+    "module_internal_name": "kernelsu",
+    "flavor": "manager-dependent",
+    "allow_shell_load_param": true,
+    "allow_shell_editable_after_load": false
+  },
+  "manager": {
+    "package": "me.weishu.kernelsu / com.sukisu.nova / com.rifsxd.ksunext / me.yuki.fina / bakasu",
+    "flavor": "multi",
+    "uapi": 7,
+    "manager_auth_mode": "auto",
+    "expected_seccomp": null,
+    "require_ksu_driver_fd": false,
+    "require_ksud_symlink": true
+  },
+  "offsets": {
+    "cred_uid_off": 8,
+    "cred_euid_off": 24,
+    "cred_securebits_off": 40,
+    "cred_cap_effective_off": 64,
+    "cred_cap_bset_off": 72,
+    "selinux_enforcing_off": 0,
+    "task_cred_off": 2080,
+    "task_real_cred_off": 2072
+  },
+  "offsets_provenance": {
+    "cred_uid_off": "MEASURED",
+    "cred_euid_off": "MEASURED",
+    "cred_securebits_off": "MEASURED",
+    "cred_cap_effective_off": "MEASURED",
+    "cred_cap_bset_off": "MEASURED",
+    "selinux_enforcing_off": "MEASURED",
+    "task_cred_off": "MEASURED",
+    "task_real_cred_off": "MEASURED"
+  },
+  "offsets_evidence": {
+    "source": "Root One 1.7 historical successful logs + original exp99490.profile (g160)"
+  },
+  "symbols": {},
+  "symbols_provenance": {},
+  "window_contract": {
+    "window_type": "temp_caps_window",
+    "multi_init_module": false,
+    "max_init_module_calls": 1,
+    "safe_miss_retryable": true,
+    "max_plants_per_boot": 1,
+    "sub_step_retry_budget": 3,
+    "park_required_after_hit": false,
+    "allow_exec_in_window": false,
+    "allow_setresid_in_window": false,
+    "expected_alignment": "0x200000",
+    "post_write_trigger_removal_safe": true,
+    "tracefs_cleanup_mode": "leave_safe_reboot",
+    "reboot_side_effect": "unknown_historical"
+  },
+  "verify": {
+    "type": "managerLive",
+    "manager": "me.weishu.kernelsu",
+    "requireUid0": true,
+    "timeoutMs": 60000,
+    "retries": 3,
+    "retryIntervalMs": 400
+  },
+  "e5_restore_items": [
+    {
+      "item": "selinux_state.enforcing",
+      "kernel_symbol_or_target": "selinux_state+0",
+      "original_value_source": "boot default 1",
+      "temp_value": "0 (exploit window)",
+      "cleanup_policy": "restore",
+      "restore_action": "写回 1 并 getenforce 读回",
+      "fallback_restorer": null,
+      "external_verify_cmd": "getenforce; cat /sys/fs/selinux/enforce",
+      "critical": true
+    },
+    {
+      "item": "cred_inplace",
+      "kernel_symbol_or_target": "current cred uid/gid/caps",
+      "original_value_source": "process start cred (uid 2000 shell)",
+      "temp_value": "uid=0/caps full",
+      "cleanup_policy": "leave_safe_reboot",
+      "restore_action": "进程退出释放（不持久化）",
+      "fallback_restorer": null,
+      "external_verify_cmd": "su -c 'id -u'",
+      "critical": false
+    },
+    {
+      "item": "parked_holders",
+      "kernel_symbol_or_target": "kfd-hold/manager keepers",
+      "original_value_source": "not present before run",
+      "temp_value": "alive until reboot",
+      "cleanup_policy": "leave_safe_reboot",
+      "restore_action": "严禁 kill；等待用户手动重启",
+      "fallback_restorer": null,
+      "external_verify_cmd": "ps -A | grep -E 'kfd-hold|rootone'",
+      "critical": true
+    }
+  ]
+}

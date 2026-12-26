@@ -1,5 +1,5 @@
 #!/bin/sh
-# Repack Root One 3-channel APK from base APK + compiled classes.dex + assets + native libs.
+# Repack Root One 4-channel APK from base APK + compiled classes.dex + assets + native libs.
 # Usage:
 #   CLASSES_DEX=path/to/classes.dex KS=path/to/key.jks KS_PASS=pass KEY_PASS=pass \
 #     sh tools/repack_rootone_apk.sh [output.apk]
@@ -9,7 +9,7 @@ set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 BASE=${BASE:-$ROOT/artifacts/apks/Root_One_1.7.apk}
 DEX=${CLASSES_DEX:?set CLASSES_DEX to compiled classes.dex}
-OUT=${1:-$ROOT/build/Root_One_1.7_3ch_fixed.apk}
+OUT=${1:-$ROOT/build/Root_One_1.7_4ch.apk}
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 python3 - "$BASE" "$DEX" "$ROOT" "$WORK/unsigned.apk" <<'PY'
@@ -29,6 +29,10 @@ asset_list = {
  'hb-patchko': os.path.join(assets,'hb-patchko'),
  'cve53361-ko_patch': os.path.join(assets,'cve53361-ko_patch'),
  'cve97935': os.path.join(root,'artifacts','binaries','cve97935-v2.0.158-multimgr'),
+ 'cve99491': os.path.join(root,'artifacts','binaries','cve99491-musl'),
+ 'ksud99491-patched': os.path.join(root,'artifacts','binaries','ksud99491-patched'),
+ 'ks-99491-6.6.ko': os.path.join(root,'artifacts','binaries','ks-99491-6.6.ko'),
+ 'run99491.sh': os.path.join(assets,'run99491.sh'),
 }
 # Base APK already contains cve99490 assets and kernel-*.ko / ko_patch.
 zin=zipfile.ZipFile(base); zout=zipfile.ZipFile(out,'w')
